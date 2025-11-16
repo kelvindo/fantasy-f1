@@ -1,0 +1,44 @@
+export type Driver = {
+  id: string;           // e.g., "VER", "HAM"
+  name: string;         // "Max Verstappen"
+  team: string;         // "Red Bull Racing"
+  teamColor: string;    // "#3671C6" etc.
+  photoUrl?: string;    // local asset or CDN
+  nationality: string;  // "Netherlands"
+};
+
+export type Player = {
+  id: string;
+  name: string;
+};
+
+export type Assignment = {
+  playerId: string;
+  driverId: string;
+};
+
+export type DraftPhase = "setup" | "draft" | "summary";
+
+export type PickPhase = 
+  | "idle"
+  | "intro"     // show "Now picking: Alex"
+  | "spinning"  // fast cycling through drivers
+  | "slowing"   // slower cycling
+  | "reveal";   // final driver shown
+
+export type AnimationSpeedMode = "normal" | "fast";
+
+export type DraftState = {
+  phase: DraftPhase;
+  players: Player[];
+  drivers: Driver[];                 // static 20 list
+  unassignedDriverIds: string[];     // remaining
+  assignments: Assignment[];         // accumulated
+  driversPerPlayer: number;
+  currentPlayerIndex: number;
+  currentPickIndex: number;          // global pick count, 0..(driversPerPlayer*N - 1)
+  pickPhase: PickPhase;
+  currentSlotDriverId?: string;      // driver currently shown in slot
+  animationSpeedMode: AnimationSpeedMode; // for skip animations
+};
+
