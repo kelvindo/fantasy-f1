@@ -25,17 +25,28 @@
   font-size: 0.95rem;
 }
 
-.speed-toggle-btn {
+.draft-controls {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.control-btn {
   padding: var(--spacing-sm) var(--spacing-md);
   background: rgba(102, 126, 234, 0.2);
   color: var(--accent-primary);
   border-radius: var(--radius-md);
   font-size: 0.9rem;
   font-weight: 600;
+  transition: all var(--transition-fast);
 }
 
-.speed-toggle-btn:hover {
+.control-btn:hover {
   background: rgba(102, 126, 234, 0.3);
+}
+
+.manual-toggle-btn.active {
+  background: rgba(102, 126, 234, 0.4);
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.5);
 }
 
 /* Main Content */
@@ -110,6 +121,30 @@
 
 .driver-info {
   text-align: center;
+}
+
+/* Manual Continue Button */
+.manual-continue-container {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--spacing-xl);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.continue-btn {
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-fast);
+}
+
+.continue-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
 }
 
 .driver-name {

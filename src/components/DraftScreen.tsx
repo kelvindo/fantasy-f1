@@ -8,7 +8,9 @@ interface DraftScreenProps {
   onSetPickPhase: (phase: DraftState['pickPhase']) => void;
   onSetCurrentSlotDriverId: (driverId: string | undefined) => void;
   onCommitPick: (finalDriverId: string) => void;
+  onContinueToNextPick: () => void;
   onToggleAnimationSpeed: () => void;
+  onToggleManualMode: () => void;
 }
 
 export const DraftScreen = ({
@@ -16,11 +18,13 @@ export const DraftScreen = ({
   onSetPickPhase,
   onSetCurrentSlotDriverId,
   onCommitPick,
+  onContinueToNextPick,
   onToggleAnimationSpeed,
+  onToggleManualMode,
 }: DraftScreenProps) => {
-  // Use the animation hook
+  // Use the animation hook only when not waiting for manual continue
   usePickAnimation({
-    pickPhase: state.pickPhase,
+    pickPhase: state.waitingForManualContinue ? 'idle' : state.pickPhase,
     unassignedDriverIds: state.unassignedDriverIds,
     animationSpeedMode: state.animationSpeedMode,
     onSetPickPhase,
@@ -48,12 +52,20 @@ export const DraftScreen = ({
         <div className="pick-counter">
           Pick {state.currentPickIndex + 1} of {totalPicks}
         </div>
-        <button 
-          onClick={onToggleAnimationSpeed} 
-          className="speed-toggle-btn"
-        >
-          {state.animationSpeedMode === 'normal' ? '⚡ Fast Mode' : '🐢 Normal Speed'}
-        </button>
+        <div className="draft-controls">
+          <button 
+            onClick={onToggleAnimationSpeed} 
+            className="control-btn speed-toggle-btn"
+          >
+            {state.animationSpeedMode === 'normal' ? '⚡ Fast Mode' : '🐢 Normal Speed'}
+          </button>
+          <button 
+            onClick={onToggleManualMode} 
+            className={`control-btn manual-toggle-btn ${state.manualMode ? 'active' : ''}`}
+          >
+            {state.manualMode ? '⏸️ Manual Mode' : '▶️ Auto Mode'}
+          </button>
+        </div>
       </div>
 
       {/* Middle: Current Pick */}
@@ -84,6 +96,18 @@ export const DraftScreen = ({
             </div>
           )}
         </div>
+
+        {/* Manual Continue Button */}
+        {state.waitingForManualContinue && (
+          <div className="manual-continue-container">
+            <button 
+              onClick={onContinueToNextPick}
+              className="continue-btn"
+            >
+              Continue to Next Pick →
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Bottom: Player Strip */}

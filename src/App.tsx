@@ -12,7 +12,9 @@ function App() {
     setPickPhase,
     setCurrentSlotDriverId,
     commitPick,
+    continueToNextPick,
     toggleAnimationSpeed,
+    toggleManualMode,
     restartSamePlayers,
     newSession,
   } = useDraft();
@@ -33,7 +35,9 @@ function App() {
           onSetPickPhase={setPickPhase}
           onSetCurrentSlotDriverId={setCurrentSlotDriverId}
           onCommitPick={commitPick}
+          onContinueToNextPick={continueToNextPick}
           onToggleAnimationSpeed={toggleAnimationSpeed}
+          onToggleManualMode={toggleManualMode}
         />
       )}
 

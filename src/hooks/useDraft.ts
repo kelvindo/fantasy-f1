@@ -14,6 +14,8 @@ const initialState: DraftState = {
   pickPhase: 'idle',
   currentSlotDriverId: undefined,
   animationSpeedMode: 'normal',
+  manualMode: false,
+  waitingForManualContinue: false,
 };
 
 export const useDraft = () => {
@@ -42,6 +44,7 @@ export const useDraft = () => {
         currentPickIndex: 0,
         pickPhase: 'intro',
         currentSlotDriverId: undefined,
+        waitingForManualContinue: false,
       };
     });
   }, []);
@@ -77,10 +80,25 @@ export const useDraft = () => {
           currentPickIndex: newPickIndex,
           phase: 'summary',
           pickPhase: 'idle',
+          waitingForManualContinue: false,
         };
       }
 
-      // Move to next pick
+      // If manual mode is enabled, pause and wait for continue button
+      if (prev.manualMode) {
+        return {
+          ...prev,
+          assignments: newAssignments,
+          unassignedDriverIds: newUnassignedDriverIds,
+          currentPickIndex: newPickIndex,
+          pickPhase: 'idle',
+          waitingForManualContinue: true,
+          // Keep the current driver visible while paused
+          currentSlotDriverId: finalDriverId,
+        };
+      }
+
+      // Move to next pick automatically
       const newPlayerIndex = newPickIndex % prev.players.length;
 
       return {
@@ -91,6 +109,20 @@ export const useDraft = () => {
         currentPlayerIndex: newPlayerIndex,
         pickPhase: 'intro',
         currentSlotDriverId: undefined,
+        waitingForManualContinue: false,
+      };
+    });
+  }, []);
+
+  const continueToNextPick = useCallback(() => {
+    setState(prev => {
+      const newPlayerIndex = prev.currentPickIndex % prev.players.length;
+      return {
+        ...prev,
+        currentPlayerIndex: newPlayerIndex,
+        pickPhase: 'intro',
+        currentSlotDriverId: undefined,
+        waitingForManualContinue: false,
       };
     });
   }, []);
@@ -99,6 +131,21 @@ export const useDraft = () => {
     setState(prev => ({
       ...prev,
       animationSpeedMode: prev.animationSpeedMode === 'normal' ? 'fast' : 'normal',
+    }));
+  }, []);
+
+  const toggleManualMode = useCallback(() => {
+    setState(prev => ({
+      ...prev,
+      manualMode: !prev.manualMode,
+      // If turning off manual mode and we're waiting, continue automatically
+      waitingForManualContinue: prev.manualMode && prev.waitingForManualContinue ? false : prev.waitingForManualContinue,
+      // If turning off manual mode and waiting, trigger next pick
+      ...(prev.manualMode && prev.waitingForManualContinue ? {
+        currentPlayerIndex: prev.currentPickIndex % prev.players.length,
+        pickPhase: 'intro' as const,
+        currentSlotDriverId: undefined,
+      } : {}),
     }));
   }, []);
 
@@ -121,7 +168,9 @@ export const useDraft = () => {
     setPickPhase,
     setCurrentSlotDriverId,
     commitPick,
+    continueToNextPick,
     toggleAnimationSpeed,
+    toggleManualMode,
     restartSamePlayers,
     newSession,
   };

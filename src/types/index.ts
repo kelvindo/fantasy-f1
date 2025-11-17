@@ -40,5 +40,7 @@ export type DraftState = {
   pickPhase: PickPhase;
   currentSlotDriverId?: string;      // driver currently shown in slot
   animationSpeedMode: AnimationSpeedMode; // for skip animations
+  manualMode: boolean;                // if true, pause after each pick for manual confirmation
+  waitingForManualContinue: boolean;  // true when paused waiting for continue button
 };
 
