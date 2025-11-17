@@ -16,6 +16,7 @@ const initialState: DraftState = {
   animationSpeedMode: 'normal',
   manualMode: false,
   waitingForManualContinue: false,
+  seed: '',
 };
 
 export const useDraft = () => {
@@ -25,17 +26,34 @@ export const useDraft = () => {
     setState(prev => ({ ...prev, players }));
   }, []);
 
-  const startDraft = useCallback(() => {
-    setState(prev => {
-      if (prev.players.length === 0) return prev;
+  const setSeed = useCallback((seed: string) => {
+    setState(prev => ({ ...prev, seed }));
+  }, []);
 
-      const driversPerPlayer = Math.floor(20 / prev.players.length);
+  const startDraft = useCallback((seed?: string, playersOverride?: Player[]) => {
+    setState(prev => {
+      // Use provided players or current state players
+      const playersToUse = playersOverride || prev.players;
+      
+      if (playersToUse.length === 0) return prev;
+
+      const driversPerPlayer = Math.floor(20 / playersToUse.length);
       
       // Validation: if driversPerPlayer is 0, don't start
       if (driversPerPlayer === 0) return prev;
 
+      // Use provided seed or existing seed, or generate one from timestamp
+      let finalSeed = seed !== undefined ? seed : (prev.seed || Date.now().toString());
+      
+      // Combine seed with player names for deterministic results
+      // Same seed + same players (in same order) = same assignments
+      // Order matters because it determines the round-robin pick order
+      const playerNamesKey = playersToUse.map(p => p.name).join(',');
+      finalSeed = `${finalSeed}-${playerNamesKey}`;
+
       return {
         ...prev,
+        players: playersToUse,
         phase: 'draft',
         driversPerPlayer,
         unassignedDriverIds: [...DRIVERS.map(d => d.id)],
@@ -45,6 +63,7 @@ export const useDraft = () => {
         pickPhase: 'intro',
         currentSlotDriverId: undefined,
         waitingForManualContinue: false,
+        seed: finalSeed,
       };
     });
   }, []);
@@ -164,6 +183,7 @@ export const useDraft = () => {
   return {
     state,
     setPlayers,
+    setSeed,
     startDraft,
     setPickPhase,
     setCurrentSlotDriverId,

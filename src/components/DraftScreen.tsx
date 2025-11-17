@@ -27,6 +27,8 @@ export const DraftScreen = ({
     pickPhase: state.waitingForManualContinue ? 'idle' : state.pickPhase,
     unassignedDriverIds: state.unassignedDriverIds,
     animationSpeedMode: state.animationSpeedMode,
+    seed: state.seed,
+    currentPickIndex: state.currentPickIndex,
     onSetPickPhase,
     onSetCurrentSlotDriverId,
     onCommitPick,

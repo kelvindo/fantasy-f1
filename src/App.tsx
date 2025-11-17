@@ -8,6 +8,7 @@ function App() {
   const {
     state,
     setPlayers,
+    setSeed,
     startDraft,
     setPickPhase,
     setCurrentSlotDriverId,
@@ -24,7 +25,9 @@ function App() {
       {state.phase === 'setup' && (
         <SetupScreen
           players={state.players}
+          seed={state.seed}
           onSetPlayers={setPlayers}
+          onSetSeed={setSeed}
           onStartDraft={startDraft}
         />
       )}

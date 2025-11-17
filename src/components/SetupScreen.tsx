@@ -4,12 +4,15 @@ import './SetupScreen.css';
 
 interface SetupScreenProps {
   players: Player[];
+  seed: string;
   onSetPlayers: (players: Player[]) => void;
-  onStartDraft: () => void;
+  onSetSeed: (seed: string) => void;
+  onStartDraft: (seed?: string, players?: Player[]) => void;
 }
 
-export const SetupScreen = ({ players, onSetPlayers, onStartDraft }: SetupScreenProps) => {
+export const SetupScreen = ({ players, seed, onSetPlayers, onSetSeed, onStartDraft }: SetupScreenProps) => {
   const [playerNames, setPlayerNames] = useState<string[]>(players.length > 0 ? players.map(p => p.name) : ['']);
+  const [seedInput, setSeedInput] = useState<string>(seed);
   const [error, setError] = useState<string>('');
 
   const handleNameChange = (index: number, value: string) => {
@@ -28,6 +31,17 @@ export const SetupScreen = ({ players, onSetPlayers, onStartDraft }: SetupScreen
       const newNames = playerNames.filter((_, i) => i !== index);
       setPlayerNames(newNames);
     }
+  };
+
+  const handleSeedChange = (value: string) => {
+    setSeedInput(value);
+    onSetSeed(value);
+  };
+
+  const generateRandomSeed = () => {
+    const randomSeed = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+    setSeedInput(randomSeed);
+    onSetSeed(randomSeed);
   };
 
   const handleStartDraft = () => {
@@ -58,8 +72,9 @@ export const SetupScreen = ({ players, onSetPlayers, onStartDraft }: SetupScreen
       name,
     }));
 
-    onSetPlayers(playerObjects);
-    onStartDraft();
+    // Use seed input (empty string will generate a random one)
+    // Pass players to startDraft to ensure deterministic seed generation
+    onStartDraft(seedInput.trim() || undefined, playerObjects);
   };
 
   const driversPerPlayer = players.length > 0 ? Math.floor(20 / players.length) : Math.floor(20 / Math.max(playerNames.filter(n => n.trim()).length, 1));
@@ -100,6 +115,32 @@ export const SetupScreen = ({ players, onSetPlayers, onStartDraft }: SetupScreen
         <button onClick={addPlayer} className="add-player-btn">
           + Add Player
         </button>
+
+        <div className="seed-section">
+          <label htmlFor="seed-input" className="seed-label">
+            Random Seed (optional)
+          </label>
+          <p className="seed-description">
+            Use the same seed with the same players to get identical assignments. Leave empty for a random seed.
+          </p>
+          <div className="seed-input-row">
+            <input
+              id="seed-input"
+              type="text"
+              value={seedInput}
+              onChange={(e) => handleSeedChange(e.target.value)}
+              placeholder="e.g., MiamiGP2025"
+              className="seed-input"
+            />
+            <button
+              onClick={generateRandomSeed}
+              className="generate-seed-btn"
+              type="button"
+            >
+              🎲 Random
+            </button>
+          </div>
+        </div>
 
         <div className="setup-info">
           <p className="info-text">

@@ -42,5 +42,6 @@ export type DraftState = {
   animationSpeedMode: AnimationSpeedMode; // for skip animations
   manualMode: boolean;                // if true, pause after each pick for manual confirmation
   waitingForManualContinue: boolean;  // true when paused waiting for continue button
+  seed: string;                       // random seed for deterministic assignments
 };
 

@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useMemo } from 'react';
 import { PickPhase, AnimationSpeedMode } from '../types';
+import { createSeededRandom } from '../utils/seededRandom';
 
 // ⚙️ ANIMATION TIMING CONFIG - Tune these values to adjust the draft experience!
 const ANIMATION_CONFIG = {
@@ -30,6 +31,8 @@ interface UsePickAnimationProps {
   pickPhase: PickPhase;
   unassignedDriverIds: string[];
   animationSpeedMode: AnimationSpeedMode;
+  seed: string;
+  currentPickIndex: number;
   onSetPickPhase: (phase: PickPhase) => void;
   onSetCurrentSlotDriverId: (driverId: string | undefined) => void;
   onCommitPick: (finalDriverId: string) => void;
@@ -39,6 +42,8 @@ export const usePickAnimation = ({
   pickPhase,
   unassignedDriverIds,
   animationSpeedMode,
+  seed,
+  currentPickIndex,
   onSetPickPhase,
   onSetCurrentSlotDriverId,
   onCommitPick,
@@ -49,11 +54,17 @@ export const usePickAnimation = ({
   const slowStepRef = useRef(0);
   const finalDriverRef = useRef<string | null>(null);
 
-  // Get random driver from unassigned pool
+  // Create a seeded random generator for this specific pick
+  // Combine seed with pick index to ensure each pick uses a different sequence
+  const seededRandom = useMemo(() => {
+    const pickSeed = `${seed}-pick-${currentPickIndex}`;
+    return createSeededRandom(pickSeed);
+  }, [seed, currentPickIndex]);
+
+  // Get random driver from unassigned pool using seeded random
   const getRandomDriver = () => {
     if (unassignedDriverIds.length === 0) return null;
-    const randomIndex = Math.floor(Math.random() * unassignedDriverIds.length);
-    return unassignedDriverIds[randomIndex];
+    return seededRandom.pick(unassignedDriverIds);
   };
 
   // Cleanup function
