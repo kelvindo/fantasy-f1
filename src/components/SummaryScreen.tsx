@@ -1,5 +1,5 @@
 import { DraftState, Driver } from '../types';
-import { getDriverInitials } from '../data/drivers';
+import { DriverPhoto } from './DriverPhoto';
 import './SummaryScreen.css';
 
 interface SummaryScreenProps {
@@ -55,25 +55,7 @@ export const SummaryScreen = ({
                       className="summary-driver-item"
                       style={{ borderLeftColor: driver.teamColor }}
                     >
-                      <div className="summary-driver-photo-container">
-                        <img 
-                          src={driver.photoUrl} 
-                          alt={driver.name}
-                          className="summary-driver-photo"
-                          onError={(e) => {
-                            const target = e.target as HTMLImageElement;
-                            target.style.display = 'none';
-                            const parent = target.parentElement;
-                            if (parent && !parent.querySelector('.summary-driver-initials')) {
-                              const initialsDiv = document.createElement('div');
-                              initialsDiv.className = 'summary-driver-initials';
-                              initialsDiv.textContent = getDriverInitials(driver.name);
-                              initialsDiv.style.backgroundColor = driver.teamColor;
-                              parent.appendChild(initialsDiv);
-                            }
-                          }}
-                        />
-                      </div>
+                      <DriverPhoto driver={driver} size="small" />
                       <div className="summary-driver-info">
                         <div className="summary-driver-name">{driver.name}</div>
                         <div className="summary-driver-team" style={{ color: driver.teamColor }}>

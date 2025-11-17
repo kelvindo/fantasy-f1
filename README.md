@@ -30,12 +30,18 @@ cd fantasy-f1
 npm install
 ```
 
-3. Start the development server:
+3. **(Optional)** Download driver photos for better performance:
+```bash
+node scripts/download-driver-photos.js
+```
+This downloads all 20 F1 driver photos to `public/images/drivers/`. If you skip this step, the app will show driver initials instead of photos (which still works perfectly fine!).
+
+4. Start the development server:
 ```bash
 npm run dev
 ```
 
-4. Open your browser and navigate to the URL shown in the terminal (usually `http://localhost:5173`)
+5. Open your browser and navigate to the URL shown in the terminal (usually `http://localhost:5173`)
 
 ### Building for Production
 
@@ -66,6 +72,18 @@ The built files will be in the `dist` directory, ready to be deployed or served 
 2. See any unassigned drivers (if players don't divide evenly into 20)
 3. Click "Run Again (Same Players)" to keep the same players and re-assign
 4. Click "New Session" to start completely fresh
+
+## Customizing Animation Speed
+
+Want to adjust how fast or slow the draft animation runs? Check out the **[Animation Tuning Guide](docs/ANIMATION_TUNING_GUIDE.md)** for detailed instructions!
+
+**Quick summary**: Edit `src/hooks/usePickAnimation.ts` and adjust the `ANIMATION_CONFIG` values:
+- `introDelay`: Pause before lottery starts
+- `spinCount` & `spinInterval`: Initial rapid lottery roll
+- `slowdownDelays`: Progressive slowdown steps
+- `revealPause`: Final dramatic pause
+
+Current normal mode timing: ~6-7 seconds per pick (nice and dramatic!)
 
 ## Edge Cases Handled
 
@@ -116,6 +134,13 @@ src/
 - Haas: #B6BABD (grey)
 - Kick Sauber: #52E252 (green)
 - Alpine: #FF87BC (pink)
+
+## Documentation
+
+Additional documentation is available in the [`docs/`](docs/) folder:
+- **[Project Summary](docs/PROJECT_SUMMARY.md)** - Complete implementation overview
+- **[Animation Tuning Guide](docs/ANIMATION_TUNING_GUIDE.md)** - Customize animation speeds
+- **[Timing Reference](docs/TIMING_REFERENCE.md)** - Quick reference for current timings
 
 ## License
 

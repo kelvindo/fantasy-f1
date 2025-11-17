@@ -1,0 +1,68 @@
+.driver-photo-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.driver-photo-wrapper.driver-photo-small {
+  width: 50px;
+  height: 50px;
+}
+
+.driver-photo-wrapper.driver-photo-medium {
+  width: 100px;
+  height: 100px;
+}
+
+.driver-photo-wrapper.driver-photo-large {
+  width: 180px;
+  height: 180px;
+}
+
+.driver-photo-wrapper {
+  border-radius: 50%;
+  background: var(--bg-dark);
+}
+
+.driver-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.driver-photo-img.loaded {
+  opacity: 1;
+}
+
+.driver-photo-placeholder,
+.driver-photo-initials {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  border-radius: 50%;
+}
+
+.driver-photo-small .driver-photo-placeholder,
+.driver-photo-small .driver-photo-initials {
+  font-size: 1.2rem;
+}
+
+.driver-photo-medium .driver-photo-placeholder,
+.driver-photo-medium .driver-photo-initials {
+  font-size: 2rem;
+}
+
+.driver-photo-large .driver-photo-placeholder,
+.driver-photo-large .driver-photo-initials {
+  font-size: 3rem;
+}
+

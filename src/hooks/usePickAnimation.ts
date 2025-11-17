@@ -1,5 +1,30 @@
 import { useEffect, useRef } from 'react';
-import { DraftState, PickPhase, AnimationSpeedMode } from '../types';
+import { PickPhase, AnimationSpeedMode } from '../types';
+
+// ⚙️ ANIMATION TIMING CONFIG - Tune these values to adjust the draft experience!
+const ANIMATION_CONFIG = {
+  normal: {
+    // Initial intro delay before starting the lottery roll
+    introDelay: 1000,           // 1 second
+    
+    // Initial lottery roll - fast spinning through drivers
+    spinCount: 25,              // Number of rapid driver changes
+    spinInterval: 100,          // Milliseconds between each change
+    
+    // Slowdown period - progressive delays as it slows down
+    slowdownDelays: [150, 250, 380, 550, 800],  // Each step gets slower
+    
+    // Final pause before committing the revealed driver
+    revealPause: 1200,          // 1.2 seconds to savor the moment
+  },
+  fast: {
+    introDelay: 400,
+    spinCount: 8,
+    spinInterval: 60,
+    slowdownDelays: [120, 220],
+    revealPause: 500,
+  }
+};
 
 interface UsePickAnimationProps {
   pickPhase: PickPhase;
@@ -18,8 +43,8 @@ export const usePickAnimation = ({
   onSetCurrentSlotDriverId,
   onCommitPick,
 }: UsePickAnimationProps) => {
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const spinCountRef = useRef(0);
   const slowStepRef = useRef(0);
   const finalDriverRef = useRef<string | null>(null);
@@ -46,19 +71,19 @@ export const usePickAnimation = ({
   useEffect(() => {
     cleanup();
 
+    // Get the current config based on speed mode
+    const config = ANIMATION_CONFIG[animationSpeedMode];
+
     // INTRO PHASE: Show "Now picking: PLAYER"
     if (pickPhase === 'intro') {
-      const delay = animationSpeedMode === 'fast' ? 300 : 600;
       timeoutRef.current = setTimeout(() => {
         onSetPickPhase('spinning');
-      }, delay);
+      }, config.introDelay);
     }
 
     // SPINNING PHASE: Rapid cycling through drivers
     else if (pickPhase === 'spinning') {
       spinCountRef.current = 0;
-      const maxSpins = animationSpeedMode === 'fast' ? 5 : 14;
-      const spinInterval = animationSpeedMode === 'fast' ? 50 : 70;
 
       intervalRef.current = setInterval(() => {
         const randomDriver = getRandomDriver();
@@ -68,7 +93,7 @@ export const usePickAnimation = ({
 
         spinCountRef.current += 1;
 
-        if (spinCountRef.current >= maxSpins) {
+        if (spinCountRef.current >= config.spinCount) {
           cleanup();
           // Pick the final driver
           finalDriverRef.current = getRandomDriver();
@@ -77,18 +102,15 @@ export const usePickAnimation = ({
           }
           onSetPickPhase('slowing');
         }
-      }, spinInterval);
+      }, config.spinInterval);
     }
 
     // SLOWING PHASE: Gradually slow down with increasing delays
     else if (pickPhase === 'slowing') {
       slowStepRef.current = 0;
-      const delays = animationSpeedMode === 'fast' 
-        ? [100, 200] 
-        : [120, 180, 250, 350];
 
       const runSlowStep = () => {
-        if (slowStepRef.current < delays.length) {
+        if (slowStepRef.current < config.slowdownDelays.length) {
           // Show a random driver (or keep cycling toward final)
           const randomDriver = getRandomDriver();
           if (randomDriver) {
@@ -98,7 +120,7 @@ export const usePickAnimation = ({
           timeoutRef.current = setTimeout(() => {
             slowStepRef.current += 1;
             runSlowStep();
-          }, delays[slowStepRef.current]);
+          }, config.slowdownDelays[slowStepRef.current]);
         } else {
           // Done slowing, move to reveal
           if (finalDriverRef.current) {
@@ -113,13 +135,12 @@ export const usePickAnimation = ({
 
     // REVEAL PHASE: Show final driver, then commit
     else if (pickPhase === 'reveal') {
-      const delay = animationSpeedMode === 'fast' ? 400 : 700;
       timeoutRef.current = setTimeout(() => {
         if (finalDriverRef.current) {
           onCommitPick(finalDriverRef.current);
           finalDriverRef.current = null;
         }
-      }, delay);
+      }, config.revealPause);
     }
 
     return cleanup;

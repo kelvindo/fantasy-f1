@@ -1,7 +1,6 @@
-import { useEffect } from 'react';
 import { DraftState, Driver, Assignment } from '../types';
 import { usePickAnimation } from '../hooks/usePickAnimation';
-import { getDriverInitials } from '../data/drivers';
+import { DriverPhoto } from './DriverPhoto';
 import './DraftScreen.css';
 
 interface DraftScreenProps {
@@ -71,26 +70,7 @@ export const DraftScreen = ({
               className={`driver-slot ${state.pickPhase === 'spinning' || state.pickPhase === 'slowing' ? 'spinning' : ''} ${state.pickPhase === 'reveal' ? 'reveal' : ''}`}
               style={{ borderLeftColor: currentDriver.teamColor }}
             >
-              <div className="driver-photo-container">
-                <img 
-                  src={currentDriver.photoUrl} 
-                  alt={currentDriver.name}
-                  className="driver-photo"
-                  onError={(e) => {
-                    // Fallback to initials if image fails to load
-                    const target = e.target as HTMLImageElement;
-                    target.style.display = 'none';
-                    const parent = target.parentElement;
-                    if (parent && !parent.querySelector('.driver-initials')) {
-                      const initialsDiv = document.createElement('div');
-                      initialsDiv.className = 'driver-initials';
-                      initialsDiv.textContent = getDriverInitials(currentDriver.name);
-                      initialsDiv.style.backgroundColor = currentDriver.teamColor;
-                      parent.appendChild(initialsDiv);
-                    }
-                  }}
-                />
-              </div>
+              <DriverPhoto driver={currentDriver} size="large" />
               <div className="driver-info">
                 <h3 className="driver-name">{currentDriver.name}</h3>
                 <div className="driver-team" style={{ color: currentDriver.teamColor }}>

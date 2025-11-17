@@ -1,5 +1,11 @@
 import { Driver } from '../types';
 
+// Helper function to get local photo URL
+const getPhotoUrl = (driverId: string): string => {
+  // Local path in public folder, accessible at /images/drivers/
+  return `/images/drivers/${driverId.toLowerCase()}.png`;
+};
+
 export const DRIVERS: Driver[] = [
   {
     id: "NOR",
@@ -7,7 +13,7 @@ export const DRIVERS: Driver[] = [
     team: "McLaren",
     teamColor: "#FF8000",
     nationality: "United Kingdom",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/L/LANNOR01_Lando_Norris/lannor01.png"
+    photoUrl: getPhotoUrl("NOR")
   },
   {
     id: "PIA",
@@ -15,7 +21,7 @@ export const DRIVERS: Driver[] = [
     team: "McLaren",
     teamColor: "#FF8000",
     nationality: "Australia",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/O/OSCPIA01_Oscar_Piastri/oscpia01.png"
+    photoUrl: getPhotoUrl("PIA")
   },
   {
     id: "VER",
@@ -23,7 +29,7 @@ export const DRIVERS: Driver[] = [
     team: "Red Bull",
     teamColor: "#3671C6",
     nationality: "Netherlands",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/M/MAXVER01_Max_Verstappen/maxver01.png"
+    photoUrl: getPhotoUrl("VER")
   },
   {
     id: "TSU",
@@ -31,7 +37,7 @@ export const DRIVERS: Driver[] = [
     team: "Red Bull",
     teamColor: "#3671C6",
     nationality: "Japan",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/Y/YUKTSU01_Yuki_Tsunoda/yuktsu01.png"
+    photoUrl: getPhotoUrl("TSU")
   },
   {
     id: "RUS",
@@ -39,7 +45,7 @@ export const DRIVERS: Driver[] = [
     team: "Mercedes",
     teamColor: "#27F4D2",
     nationality: "United Kingdom",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/G/GEORUS01_George_Russell/georus01.png"
+    photoUrl: getPhotoUrl("RUS")
   },
   {
     id: "ANT",
@@ -47,7 +53,7 @@ export const DRIVERS: Driver[] = [
     team: "Mercedes",
     teamColor: "#27F4D2",
     nationality: "Italy",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/K/KIMANT01_Kimi_Antonelli/kimant01.png"
+    photoUrl: getPhotoUrl("ANT")
   },
   {
     id: "LEC",
@@ -55,7 +61,7 @@ export const DRIVERS: Driver[] = [
     team: "Ferrari",
     teamColor: "#E8002D",
     nationality: "Monaco",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/C/CHALEC01_Charles_Leclerc/chalec01.png"
+    photoUrl: getPhotoUrl("LEC")
   },
   {
     id: "HAM",
@@ -63,7 +69,7 @@ export const DRIVERS: Driver[] = [
     team: "Ferrari",
     teamColor: "#E8002D",
     nationality: "United Kingdom",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/L/LEWHAM01_Lewis_Hamilton/lewham01.png"
+    photoUrl: getPhotoUrl("HAM")
   },
   {
     id: "ALB",
@@ -71,7 +77,7 @@ export const DRIVERS: Driver[] = [
     team: "Williams",
     teamColor: "#64C4FF",
     nationality: "Thailand",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/A/ALEALB01_Alexander_Albon/alealb01.png"
+    photoUrl: getPhotoUrl("ALB")
   },
   {
     id: "SAI",
@@ -79,7 +85,7 @@ export const DRIVERS: Driver[] = [
     team: "Williams",
     teamColor: "#64C4FF",
     nationality: "Spain",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/C/CARSAI01_Carlos_Sainz/carsai01.png"
+    photoUrl: getPhotoUrl("SAI")
   },
   {
     id: "LAW",
@@ -87,7 +93,7 @@ export const DRIVERS: Driver[] = [
     team: "Racing Bulls",
     teamColor: "#6692FF",
     nationality: "New Zealand",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/L/LIАLAW01_Liam_Lawson/lialaw01.png"
+    photoUrl: getPhotoUrl("LAW")
   },
   {
     id: "HAD",
@@ -95,7 +101,7 @@ export const DRIVERS: Driver[] = [
     team: "Racing Bulls",
     teamColor: "#6692FF",
     nationality: "France",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/I/ISAHAD01_Isack_Hadjar/isahad01.png"
+    photoUrl: getPhotoUrl("HAD")
   },
   {
     id: "STR",
@@ -103,7 +109,7 @@ export const DRIVERS: Driver[] = [
     team: "Aston Martin",
     teamColor: "#229971",
     nationality: "Canada",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/L/LANSTR01_Lance_Stroll/lanstr01.png"
+    photoUrl: getPhotoUrl("STR")
   },
   {
     id: "ALO",
@@ -111,7 +117,7 @@ export const DRIVERS: Driver[] = [
     team: "Aston Martin",
     teamColor: "#229971",
     nationality: "Spain",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/F/FERALO01_Fernando_Alonso/feralo01.png"
+    photoUrl: getPhotoUrl("ALO")
   },
   {
     id: "OCO",
@@ -119,7 +125,7 @@ export const DRIVERS: Driver[] = [
     team: "Haas",
     teamColor: "#B6BABD",
     nationality: "France",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/E/ESTOCO01_Esteban_Ocon/estoco01.png"
+    photoUrl: getPhotoUrl("OCO")
   },
   {
     id: "BEA",
@@ -127,7 +133,7 @@ export const DRIVERS: Driver[] = [
     team: "Haas",
     teamColor: "#B6BABD",
     nationality: "United Kingdom",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/O/OLIBEA01_Oliver_Bearman/olibea01.png"
+    photoUrl: getPhotoUrl("BEA")
   },
   {
     id: "HUL",
@@ -135,7 +141,7 @@ export const DRIVERS: Driver[] = [
     team: "Kick Sauber",
     teamColor: "#52E252",
     nationality: "Germany",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/N/NICHUL01_Nico_Hulkenberg/nichul01.png"
+    photoUrl: getPhotoUrl("HUL")
   },
   {
     id: "BOR",
@@ -143,7 +149,7 @@ export const DRIVERS: Driver[] = [
     team: "Kick Sauber",
     teamColor: "#52E252",
     nationality: "Brazil",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/G/GABBOR01_Gabriel_Bortoleto/gabbor01.png"
+    photoUrl: getPhotoUrl("BOR")
   },
   {
     id: "GAS",
@@ -151,7 +157,7 @@ export const DRIVERS: Driver[] = [
     team: "Alpine",
     teamColor: "#FF87BC",
     nationality: "France",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/P/PIEGAS01_Pierre_Gasly/piegas01.png"
+    photoUrl: getPhotoUrl("GAS")
   },
   {
     id: "COL",
@@ -159,7 +165,7 @@ export const DRIVERS: Driver[] = [
     team: "Alpine",
     teamColor: "#FF87BC",
     nationality: "Argentina",
-    photoUrl: "https://www.formula1.com/content/dam/fom-website/drivers/F/FRACOL01_Franco_Colapinto/fracol01.png"
+    photoUrl: getPhotoUrl("COL")
   }
 ];
 

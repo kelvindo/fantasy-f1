@@ -108,35 +108,7 @@
   transform: translateX(4px);
 }
 
-.summary-driver-photo-container {
-  width: 50px;
-  height: 50px;
-  border-radius: var(--radius-full);
-  overflow: hidden;
-  background: rgba(102, 126, 234, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  position: relative;
-}
-
-.summary-driver-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.summary-driver-initials {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: white;
-}
+/* Driver photo is now handled by DriverPhoto component */
 
 .summary-driver-info {
   flex: 1;
