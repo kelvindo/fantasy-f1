@@ -26,6 +26,14 @@ export const DRIVERS: Driver[] = [
     },
     age: 25,
     yearsInF1: 6,
+    partner: {
+      name: "Margarida Corceiro",
+      nationality: "Portuguese",
+      occupation: "Model, influencer",
+      age: 21,
+      relationshipLength: "Rumoured since 2023–2024",
+      status: "speculated"
+    },
     accolades: ["1 Win", "15 Podiums", "6 Pole Positions"],
     funFacts: [
       "Started karting at age 7 and won the Kartmasters British Grand Prix",
@@ -47,6 +55,14 @@ export const DRIVERS: Driver[] = [
     },
     age: 23,
     yearsInF1: 2,
+    partner: {
+      name: "Lily Zneimer",
+      nationality: "British",
+      occupation: "Student",
+      age: 21,
+      relationshipLength: "Since school years (~2018)",
+      status: "confirmed"
+    },
     accolades: ["Formula 2 Champion (2021)", "Formula 3 Champion (2020)", "2 Sprint Wins"],
     funFacts: [
       "Won three consecutive championships: Formula Renault, F3, and F2",
@@ -68,6 +84,14 @@ export const DRIVERS: Driver[] = [
     },
     age: 27,
     yearsInF1: 10,
+    partner: {
+      name: "Kelly Piquet",
+      nationality: "Brazilian",
+      occupation: "Model, influencer",
+      age: 36,
+      relationshipLength: "Since ~2020/2021",
+      status: "confirmed"
+    },
     accolades: ["4x World Champion", "60+ Wins", "40+ Pole Positions"],
     funFacts: [
       "Youngest driver to ever start an F1 race at 17 years old",
@@ -89,6 +113,7 @@ export const DRIVERS: Driver[] = [
     },
     age: 24,
     yearsInF1: 4,
+    partner: undefined,
     accolades: ["Formula 2 Podium Finisher", "First Japanese driver in Red Bull since 2008"],
     funFacts: [
       "Known for his passionate radio messages and emotional reactions",
@@ -110,6 +135,14 @@ export const DRIVERS: Driver[] = [
     },
     age: 26,
     yearsInF1: 6,
+    partner: {
+      name: "Carmen Montero Mundt",
+      nationality: "Spanish",
+      occupation: "Finance professional / influencer",
+      age: 26,
+      relationshipLength: "Since 2020",
+      status: "confirmed"
+    },
     accolades: ["1 Win", "11 Podiums", "1 Pole Position"],
     funFacts: [
       "Won the GP3 Series and Formula 2 championships back-to-back",
@@ -131,6 +164,14 @@ export const DRIVERS: Driver[] = [
     },
     age: 18,
     yearsInF1: 1,
+    partner: {
+      name: "Eliska Babickova",
+      nationality: "Czech",
+      occupation: "Karting driver / influencer",
+      age: 20,
+      relationshipLength: "Since ~2023",
+      status: "confirmed"
+    },
     accolades: ["Formula 2 Rookie", "Formula Regional European Champion (2023)"],
     funFacts: [
       "One of the most highly rated junior drivers in recent years",
@@ -152,6 +193,14 @@ export const DRIVERS: Driver[] = [
     },
     age: 27,
     yearsInF1: 7,
+    partner: {
+      name: "Alexandra Saint Mleux",
+      nationality: "French",
+      occupation: "Art student / influencer",
+      age: 22,
+      relationshipLength: "Since 2023",
+      status: "confirmed"
+    },
     accolades: ["5 Wins", "32 Podiums", "23 Pole Positions"],
     funFacts: [
       "Born and raised in Monaco, the only F1 driver from the principality",
@@ -173,6 +222,7 @@ export const DRIVERS: Driver[] = [
     },
     age: 40,
     yearsInF1: 18,
+    partner: undefined,
     accolades: ["7x World Champion", "103 Wins", "104 Pole Positions"],
     funFacts: [
       "Most successful F1 driver in history by race wins",
@@ -194,6 +244,14 @@ export const DRIVERS: Driver[] = [
     },
     age: 28,
     yearsInF1: 5,
+    partner: {
+      name: "Lily Muni He",
+      nationality: "Chinese-American",
+      occupation: "Professional golfer",
+      age: 25,
+      relationshipLength: "Since 2019",
+      status: "confirmed"
+    },
     accolades: ["2 Podiums", "Formula 2 Runner-up"],
     funFacts: [
       "Half-Thai, half-British heritage",
@@ -215,6 +273,14 @@ export const DRIVERS: Driver[] = [
     },
     age: 30,
     yearsInF1: 10,
+    partner: {
+      name: "Rebecca Donaldson",
+      nationality: "Scottish",
+      occupation: "Model",
+      age: 29,
+      relationshipLength: "Since 2023",
+      status: "confirmed"
+    },
     accolades: ["3 Wins", "20 Podiums", "5 Pole Positions"],
     funFacts: [
       "Son of two-time World Rally Champion Carlos Sainz Sr.",
@@ -236,6 +302,13 @@ export const DRIVERS: Driver[] = [
     },
     age: 22,
     yearsInF1: 1,
+    partner: {
+      name: "Hannah St John",
+      nationality: "New Zealander",
+      occupation: "Model / biomedical sciences graduate",
+      relationshipLength: "Since ~2024",
+      status: "confirmed"
+    },
     accolades: ["Formula 2 Race Winner", "Super Formula Contender"],
     funFacts: [
       "First New Zealander in F1 since Brendon Hartley",
@@ -257,6 +330,13 @@ export const DRIVERS: Driver[] = [
     },
     age: 20,
     yearsInF1: 1,
+    partner: {
+      name: "Lauren Fitzsimmons",
+      nationality: "British",
+      occupation: "Influencer / student",
+      relationshipLength: "Rumoured 2024–2025",
+      status: "speculated"
+    },
     accolades: ["Formula 2 Race Winner", "Red Bull Junior Driver"],
     funFacts: [
       "Born in Paris, France",
@@ -278,6 +358,7 @@ export const DRIVERS: Driver[] = [
     },
     age: 26,
     yearsInF1: 8,
+    partner: undefined,
     accolades: ["1 Pole Position", "3 Podiums", "Youngest F1 Pole Sitter"],
     funFacts: [
       "Son of Aston Martin owner Lawrence Stroll",
@@ -299,6 +380,14 @@ export const DRIVERS: Driver[] = [
     },
     age: 43,
     yearsInF1: 22,
+    partner: {
+      name: "Melissa Jiménez",
+      nationality: "Spanish",
+      occupation: "Sports journalist / TV presenter",
+      age: 38,
+      relationshipLength: "Since 2022–2023",
+      status: "confirmed"
+    },
     accolades: ["2x World Champion", "32 Wins", "22 Pole Positions"],
     funFacts: [
       "Oldest driver on the 2025 grid",
@@ -320,6 +409,13 @@ export const DRIVERS: Driver[] = [
     },
     age: 28,
     yearsInF1: 7,
+    partner: {
+      name: "Flavy Barla",
+      nationality: "French",
+      occupation: "Model / influencer",
+      relationshipLength: "Rumoured since ~2023",
+      status: "speculated"
+    },
     accolades: ["1 Win", "3 Podiums", "GP3 Series Champion"],
     funFacts: [
       "Won his first F1 race at the 2021 Hungarian Grand Prix",
@@ -341,6 +437,13 @@ export const DRIVERS: Driver[] = [
     },
     age: 19,
     yearsInF1: 1,
+    partner: {
+      name: "Alicia Torriani",
+      nationality: "Italian",
+      occupation: "Influencer / student",
+      relationshipLength: "Rumoured 2024–2025",
+      status: "speculated"
+    },
     accolades: ["Formula 2 Race Winner", "F1 Debut Podium Contender"],
     funFacts: [
       "Made impressive F1 debut substituting for Carlos Sainz at Ferrari",
@@ -362,6 +465,14 @@ export const DRIVERS: Driver[] = [
     },
     age: 37,
     yearsInF1: 13,
+    partner: {
+      name: "Eglė Ruskyte",
+      nationality: "Lithuanian",
+      occupation: "Fashion designer",
+      age: 31,
+      relationshipLength: "Since ~2015; married",
+      status: "confirmed"
+    },
     accolades: ["1 Pole Position", "Le Mans 24 Hours Winner"],
     funFacts: [
       "Holds the record for most F1 starts without a podium",
@@ -383,6 +494,13 @@ export const DRIVERS: Driver[] = [
     },
     age: 20,
     yearsInF1: 1,
+    partner: {
+      name: "Isabella Bernardini",
+      nationality: "Brazilian",
+      occupation: "Influencer",
+      relationshipLength: "Rumoured 2024–2025",
+      status: "speculated"
+    },
     accolades: ["Formula 3 Champion (2023)", "F1 Rookie"],
     funFacts: [
       "Won Formula 3 championship as a rookie",
@@ -404,6 +522,14 @@ export const DRIVERS: Driver[] = [
     },
     age: 28,
     yearsInF1: 7,
+    partner: {
+      name: "Francisca (Kika) Gomes",
+      nationality: "Portuguese",
+      occupation: "Model / influencer",
+      age: 21,
+      relationshipLength: "Since ~2022",
+      status: "confirmed"
+    },
     accolades: ["1 Win", "4 Podiums", "GP2 Series Champion"],
     funFacts: [
       "Won the 2020 Italian Grand Prix at Monza",
@@ -425,6 +551,7 @@ export const DRIVERS: Driver[] = [
     },
     age: 21,
     yearsInF1: 1,
+    partner: undefined,
     accolades: ["Formula 3 Race Winner", "F1 Rookie"],
     funFacts: [
       "First Argentine driver in F1 since Gastón Mazzacane",

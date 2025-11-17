@@ -12,6 +12,14 @@ export type Driver = {
   nationality: string;  // "Netherlands"
   age: number;          // Driver's age
   yearsInF1: number;    // Years of F1 experience
+  partner?: {
+    name: string;
+    nationality?: string;
+    occupation?: string;
+    age?: number;
+    relationshipLength?: string;
+    status?: 'confirmed' | 'speculated' | 'unknown';
+  };
   accolades: string[];  // Key achievements (e.g., ["3x World Champion", "60+ Wins"])
   funFacts: string[];   // 3 fun facts about the driver
 };
