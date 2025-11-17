@@ -7,7 +7,7 @@ interface DraftScreenProps {
   state: DraftState;
   onSetPickPhase: (phase: DraftState['pickPhase']) => void;
   onSetCurrentSlotDriverId: (driverId: string | undefined) => void;
-  onCommitPick: (finalDriverId: string) => void;
+  onCommitPick: () => void;
   onContinueToNextPick: () => void;
   onToggleAnimationSpeed: () => void;
   onToggleManualMode: () => void;
@@ -23,12 +23,14 @@ export const DraftScreen = ({
   onToggleManualMode,
 }: DraftScreenProps) => {
   // Use the animation hook only when not waiting for manual continue
+  // Get the pre-computed pick for the current pick index
+  const precomputedPick = state.precomputedPicks[state.currentPickIndex] || '';
+  
   usePickAnimation({
     pickPhase: state.waitingForManualContinue ? 'idle' : state.pickPhase,
     unassignedDriverIds: state.unassignedDriverIds,
     animationSpeedMode: state.animationSpeedMode,
-    seed: state.seed,
-    currentPickIndex: state.currentPickIndex,
+    precomputedPick,
     onSetPickPhase,
     onSetCurrentSlotDriverId,
     onCommitPick,

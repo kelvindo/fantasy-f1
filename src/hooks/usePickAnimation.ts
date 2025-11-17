@@ -1,6 +1,6 @@
 import { useEffect, useRef, useMemo } from 'react';
 import { PickPhase, AnimationSpeedMode } from '../types';
-import { createSeededRandom } from '../utils/seededRandom';
+import { createSeededRandom } from '../utils/seededRandom'; // Used only for visual animation randomness
 
 // ⚙️ ANIMATION TIMING CONFIG - Tune these values to adjust the draft experience!
 const ANIMATION_CONFIG = {
@@ -31,19 +31,17 @@ interface UsePickAnimationProps {
   pickPhase: PickPhase;
   unassignedDriverIds: string[];
   animationSpeedMode: AnimationSpeedMode;
-  seed: string;
-  currentPickIndex: number;
+  precomputedPick: string; // The pre-computed driver ID for this pick
   onSetPickPhase: (phase: PickPhase) => void;
   onSetCurrentSlotDriverId: (driverId: string | undefined) => void;
-  onCommitPick: (finalDriverId: string) => void;
+  onCommitPick: () => void;
 }
 
 export const usePickAnimation = ({
   pickPhase,
   unassignedDriverIds,
   animationSpeedMode,
-  seed,
-  currentPickIndex,
+  precomputedPick,
   onSetPickPhase,
   onSetCurrentSlotDriverId,
   onCommitPick,
@@ -52,19 +50,18 @@ export const usePickAnimation = ({
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const spinCountRef = useRef(0);
   const slowStepRef = useRef(0);
-  const finalDriverRef = useRef<string | null>(null);
 
-  // Create a seeded random generator for this specific pick
-  // Combine seed with pick index to ensure each pick uses a different sequence
-  const seededRandom = useMemo(() => {
-    const pickSeed = `${seed}-pick-${currentPickIndex}`;
-    return createSeededRandom(pickSeed);
-  }, [seed, currentPickIndex]);
+  // Create a seeded random generator for visual animation only
+  // This is purely for visual effect - the final pick is pre-computed
+  const visualRandom = useMemo(() => {
+    // Use a different seed for visual randomness so it doesn't affect the pre-computed pick
+    return createSeededRandom(`visual-${Date.now()}-${Math.random()}`);
+  }, [pickPhase]); // Reset on each new pick phase
 
-  // Get random driver from unassigned pool using seeded random
+  // Get random driver from unassigned pool for visual animation only
   const getRandomDriver = () => {
     if (unassignedDriverIds.length === 0) return null;
-    return seededRandom.pick(unassignedDriverIds);
+    return visualRandom.pick(unassignedDriverIds);
   };
 
   // Cleanup function
@@ -106,11 +103,8 @@ export const usePickAnimation = ({
 
         if (spinCountRef.current >= config.spinCount) {
           cleanup();
-          // Pick the final driver
-          finalDriverRef.current = getRandomDriver();
-          if (finalDriverRef.current) {
-            onSetCurrentSlotDriverId(finalDriverRef.current);
-          }
+          // Use the pre-computed pick for the final reveal
+          onSetCurrentSlotDriverId(precomputedPick);
           onSetPickPhase('slowing');
         }
       }, config.spinInterval);
@@ -134,9 +128,8 @@ export const usePickAnimation = ({
           }, config.slowdownDelays[slowStepRef.current]);
         } else {
           // Done slowing, move to reveal
-          if (finalDriverRef.current) {
-            onSetCurrentSlotDriverId(finalDriverRef.current);
-          }
+          // Ensure pre-computed pick is shown
+          onSetCurrentSlotDriverId(precomputedPick);
           onSetPickPhase('reveal');
         }
       };
@@ -147,10 +140,8 @@ export const usePickAnimation = ({
     // REVEAL PHASE: Show final driver, then commit
     else if (pickPhase === 'reveal') {
       timeoutRef.current = setTimeout(() => {
-        if (finalDriverRef.current) {
-          onCommitPick(finalDriverRef.current);
-          finalDriverRef.current = null;
-        }
+        // Commit the pre-computed pick
+        onCommitPick();
       }, config.revealPause);
     }
 
@@ -159,6 +150,7 @@ export const usePickAnimation = ({
     pickPhase,
     unassignedDriverIds,
     animationSpeedMode,
+    precomputedPick,
     onSetPickPhase,
     onSetCurrentSlotDriverId,
     onCommitPick,

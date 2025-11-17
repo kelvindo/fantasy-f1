@@ -151,6 +151,35 @@
   background: rgba(102, 126, 234, 0.3);
 }
 
+.instant-mode-section {
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: rgba(255, 193, 7, 0.05);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 193, 7, 0.2);
+}
+
+.instant-mode-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  cursor: pointer;
+}
+
+.instant-mode-checkbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--accent-primary);
+}
+
+.instant-mode-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  user-select: none;
+}
+
 .setup-info {
   background: rgba(102, 126, 234, 0.1);
   border-radius: var(--radius-md);

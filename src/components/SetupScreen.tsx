@@ -1,19 +1,26 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Player } from '../types';
 import './SetupScreen.css';
 
 interface SetupScreenProps {
   players: Player[];
   seed: string;
+  instantMode: boolean;
   onSetPlayers: (players: Player[]) => void;
   onSetSeed: (seed: string) => void;
+  onSetInstantMode: (instantMode: boolean) => void;
   onStartDraft: (seed?: string, players?: Player[]) => void;
 }
 
-export const SetupScreen = ({ players, seed, onSetPlayers, onSetSeed, onStartDraft }: SetupScreenProps) => {
+export const SetupScreen = ({ players, seed, instantMode, onSetPlayers, onSetSeed, onSetInstantMode, onStartDraft }: SetupScreenProps) => {
   const [playerNames, setPlayerNames] = useState<string[]>(players.length > 0 ? players.map(p => p.name) : ['']);
   const [seedInput, setSeedInput] = useState<string>(seed);
   const [error, setError] = useState<string>('');
+
+  // Reset seed input when seed changes (e.g., when starting new draft)
+  useEffect(() => {
+    setSeedInput(seed);
+  }, [seed]);
 
   const handleNameChange = (index: number, value: string) => {
     const newNames = [...playerNames];
@@ -140,6 +147,20 @@ export const SetupScreen = ({ players, seed, onSetPlayers, onSetSeed, onStartDra
               🎲 Random
             </button>
           </div>
+        </div>
+
+        <div className="instant-mode-section">
+          <label className="instant-mode-label">
+            <input
+              type="checkbox"
+              checked={instantMode}
+              onChange={(e) => onSetInstantMode(e.target.checked)}
+              className="instant-mode-checkbox"
+            />
+            <span className="instant-mode-text">
+              ⚡ Instant Mode - Show all assignments immediately (skip animations)
+            </span>
+          </label>
         </div>
 
         <div className="setup-info">

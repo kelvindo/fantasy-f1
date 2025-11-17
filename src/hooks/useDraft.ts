@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import { DraftState, Player, Assignment, AnimationSpeedMode } from '../types';
 import { DRIVERS } from '../data/drivers';
+import { createSeededRandom } from '../utils/seededRandom';
 
 const initialState: DraftState = {
   phase: 'setup',
@@ -17,6 +18,8 @@ const initialState: DraftState = {
   manualMode: false,
   waitingForManualContinue: false,
   seed: '',
+  instantMode: false,
+  precomputedPicks: [],
 };
 
 export const useDraft = () => {
@@ -28,6 +31,10 @@ export const useDraft = () => {
 
   const setSeed = useCallback((seed: string) => {
     setState(prev => ({ ...prev, seed }));
+  }, []);
+
+  const setInstantMode = useCallback((instantMode: boolean) => {
+    setState(prev => ({ ...prev, instantMode }));
   }, []);
 
   const startDraft = useCallback((seed?: string, playersOverride?: Player[]) => {
@@ -43,14 +50,60 @@ export const useDraft = () => {
       if (driversPerPlayer === 0) return prev;
 
       // Use provided seed or existing seed, or generate one from timestamp
-      let finalSeed = seed !== undefined ? seed : (prev.seed || Date.now().toString());
-      
-      // Combine seed with player names for deterministic results
-      // Same seed + same players (in same order) = same assignments
-      // Order matters because it determines the round-robin pick order
-      const playerNamesKey = playersToUse.map(p => p.name).join(',');
-      finalSeed = `${finalSeed}-${playerNamesKey}`;
+      const finalSeed = seed !== undefined ? seed : (prev.seed || Date.now().toString());
 
+      // Pre-compute all picks deterministically upfront
+      // This ensures instant mode and animation mode produce identical results
+      const availableDrivers = [...DRIVERS.map(d => d.id)];
+      const precomputedPicks: string[] = [];
+      const totalPicks = driversPerPlayer * playersToUse.length;
+
+      // Pre-compute all driver assignments in round-robin order
+      for (let pickIndex = 0; pickIndex < totalPicks; pickIndex++) {
+        const pickSeed = `${finalSeed}-pick-${pickIndex}`;
+        const pickRandom = createSeededRandom(pickSeed);
+        
+        // Pick one driver from available pool
+        const selectedDriver = pickRandom.pick(availableDrivers);
+        precomputedPicks.push(selectedDriver);
+        
+        // Remove assigned driver from available pool
+        availableDrivers.splice(availableDrivers.indexOf(selectedDriver), 1);
+      }
+
+      // If instant mode, assign all drivers immediately
+      if (prev.instantMode) {
+        const assignments: Assignment[] = [];
+        
+        for (let pickIndex = 0; pickIndex < totalPicks; pickIndex++) {
+          const playerIndex = pickIndex % playersToUse.length;
+          const player = playersToUse[playerIndex];
+          const driverId = precomputedPicks[pickIndex];
+          
+          assignments.push({
+            playerId: player.id,
+            driverId,
+          });
+        }
+
+        return {
+          ...prev,
+          players: playersToUse,
+          phase: 'summary',
+          driversPerPlayer,
+          unassignedDriverIds: availableDrivers,
+          assignments,
+          currentPlayerIndex: 0,
+          currentPickIndex: totalPicks,
+          pickPhase: 'idle',
+          currentSlotDriverId: undefined,
+          waitingForManualContinue: false,
+          seed: finalSeed,
+          precomputedPicks,
+        };
+      }
+
+      // Normal draft mode - proceed with animations using pre-computed picks
       return {
         ...prev,
         players: playersToUse,
@@ -64,6 +117,7 @@ export const useDraft = () => {
         currentSlotDriverId: undefined,
         waitingForManualContinue: false,
         seed: finalSeed,
+        precomputedPicks,
       };
     });
   }, []);
@@ -76,9 +130,12 @@ export const useDraft = () => {
     setState(prev => ({ ...prev, currentSlotDriverId: driverId }));
   }, []);
 
-  const commitPick = useCallback((finalDriverId: string) => {
+  const commitPick = useCallback(() => {
     setState(prev => {
       const currentPlayer = prev.players[prev.currentPlayerIndex];
+      
+      // Use pre-computed pick instead of passed driver ID
+      const finalDriverId = prev.precomputedPicks[prev.currentPickIndex];
       
       const newAssignment: Assignment = {
         playerId: currentPlayer.id,
@@ -172,6 +229,9 @@ export const useDraft = () => {
     setState(prev => ({
       ...initialState,
       players: prev.players,
+      seed: '', // Reset seed for new draft
+      instantMode: prev.instantMode, // Keep instant mode setting
+      precomputedPicks: [], // Reset precomputed picks
       phase: 'setup',
     }));
   }, []);
@@ -184,6 +244,7 @@ export const useDraft = () => {
     state,
     setPlayers,
     setSeed,
+    setInstantMode,
     startDraft,
     setPickPhase,
     setCurrentSlotDriverId,

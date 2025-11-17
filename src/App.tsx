@@ -9,6 +9,7 @@ function App() {
     state,
     setPlayers,
     setSeed,
+    setInstantMode,
     startDraft,
     setPickPhase,
     setCurrentSlotDriverId,
@@ -26,8 +27,10 @@ function App() {
         <SetupScreen
           players={state.players}
           seed={state.seed}
+          instantMode={state.instantMode}
           onSetPlayers={setPlayers}
           onSetSeed={setSeed}
+          onSetInstantMode={setInstantMode}
           onStartDraft={startDraft}
         />
       )}

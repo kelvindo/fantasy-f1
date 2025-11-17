@@ -43,5 +43,7 @@ export type DraftState = {
   manualMode: boolean;                // if true, pause after each pick for manual confirmation
   waitingForManualContinue: boolean;  // true when paused waiting for continue button
   seed: string;                       // random seed for deterministic assignments
+  instantMode: boolean;               // if true, assign all drivers immediately without animations
+  precomputedPicks: string[];        // pre-computed driver IDs for each pick (deterministic)
 };
 
