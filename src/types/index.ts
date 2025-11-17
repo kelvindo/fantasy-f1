@@ -5,6 +5,10 @@ export type Driver = {
   teamColor: string;    // "#3671C6" etc.
   photoUrl?: string;    // local asset or CDN
   nationality: string;  // "Netherlands"
+  age: number;          // Driver's age
+  yearsInF1: number;    // Years of F1 experience
+  accolades: string[];  // Key achievements (e.g., ["3x World Champion", "60+ Wins"])
+  funFacts: string[];   // 3 fun facts about the driver
 };
 
 export type Player = {

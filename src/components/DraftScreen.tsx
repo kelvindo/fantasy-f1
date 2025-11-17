@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { DraftState, Driver, Assignment } from '../types';
 import { usePickAnimation } from '../hooks/usePickAnimation';
 import { DriverPhoto } from './DriverPhoto';
@@ -22,6 +23,9 @@ export const DraftScreen = ({
   onToggleAnimationSpeed,
   onToggleManualMode,
 }: DraftScreenProps) => {
+  const [showDriverModal, setShowDriverModal] = useState(false);
+  const [modalDriver, setModalDriver] = useState<Driver | null>(null);
+
   // Use the animation hook only when not waiting for manual continue
   // Get the pre-computed pick for the current pick index
   const precomputedPick = state.precomputedPicks[state.currentPickIndex] || '';
@@ -39,6 +43,16 @@ export const DraftScreen = ({
   const currentPlayer = state.players[state.currentPlayerIndex];
   const totalPicks = state.driversPerPlayer * state.players.length;
   const currentDriver = state.drivers.find(d => d.id === state.currentSlotDriverId);
+
+  const handleInfoClick = (driver: Driver) => {
+    setModalDriver(driver);
+    setShowDriverModal(true);
+  };
+
+  const closeModal = () => {
+    setShowDriverModal(false);
+    setModalDriver(null);
+  };
 
   // Get assignments for each player
   const getPlayerAssignments = (playerId: string): Driver[] => {
@@ -83,8 +97,9 @@ export const DraftScreen = ({
         <div className="driver-slot-container">
           {currentDriver ? (
             <div 
-              className={`driver-slot ${state.pickPhase === 'spinning' || state.pickPhase === 'slowing' ? 'spinning' : ''} ${state.pickPhase === 'reveal' ? 'reveal' : ''}`}
+              className={`driver-slot ${state.pickPhase === 'spinning' || state.pickPhase === 'slowing' ? 'spinning' : ''} ${state.pickPhase === 'reveal' ? 'reveal' : ''} ${(state.pickPhase === 'reveal' || state.waitingForManualContinue) ? 'clickable' : ''}`}
               style={{ borderLeftColor: currentDriver.teamColor }}
+              onClick={(state.pickPhase === 'reveal' || state.waitingForManualContinue) ? () => handleInfoClick(currentDriver) : undefined}
             >
               <DriverPhoto driver={currentDriver} size="large" />
               <div className="driver-info">
@@ -114,6 +129,65 @@ export const DraftScreen = ({
         )}
       </div>
 
+      {/* Driver Info Modal */}
+      {showDriverModal && modalDriver && (
+        <div className="modal-overlay" onClick={closeModal}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close-btn" onClick={closeModal}>
+              ×
+            </button>
+            <div className="modal-header">
+              <DriverPhoto driver={modalDriver} size="large" />
+              <div className="modal-header-info">
+                <h2 className="modal-driver-name">{modalDriver.name}</h2>
+                <div className="modal-driver-team" style={{ color: modalDriver.teamColor }}>
+                  {modalDriver.team}
+                </div>
+              </div>
+            </div>
+
+            <div className="modal-body">
+              <div className="driver-stats">
+                <div className="stat-item">
+                  <span className="stat-label">Age</span>
+                  <span className="stat-value">{modalDriver.age}</span>
+                </div>
+                <div className="stat-item">
+                  <span className="stat-label">Years in F1</span>
+                  <span className="stat-value">{modalDriver.yearsInF1}</span>
+                </div>
+                <div className="stat-item">
+                  <span className="stat-label">Nationality</span>
+                  <span className="stat-value">{modalDriver.nationality}</span>
+                </div>
+              </div>
+
+              <div className="driver-accolades">
+                <h4 className="details-section-title">Key Achievements</h4>
+                <div className="accolades-list">
+                  {modalDriver.accolades.map((accolade, index) => (
+                    <span key={index} className="accolade-badge" style={{ borderColor: modalDriver.teamColor }}>
+                      {accolade}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="driver-fun-facts">
+                <h4 className="details-section-title">Fun Facts</h4>
+                <ul className="fun-facts-list">
+                  {modalDriver.funFacts.map((fact, index) => (
+                    <li key={index} className="fun-fact-item">
+                      {fact}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Bottom: Player Strip */}
       <div className="player-strip">
         {state.players.map((player, index) => {
@@ -135,8 +209,9 @@ export const DraftScreen = ({
                 {playerDrivers.map(driver => (
                   <div 
                     key={driver.id} 
-                    className="driver-tag"
+                    className="driver-tag clickable"
                     style={{ borderLeftColor: driver.teamColor }}
+                    onClick={() => handleInfoClick(driver)}
                   >
                     <span className="driver-tag-name">{driver.name.split(' ').pop()}</span>
                   </div>

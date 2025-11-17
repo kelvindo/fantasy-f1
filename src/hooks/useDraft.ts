@@ -15,7 +15,7 @@ const initialState: DraftState = {
   pickPhase: 'idle',
   currentSlotDriverId: undefined,
   animationSpeedMode: 'normal',
-  manualMode: false,
+  manualMode: true,
   waitingForManualContinue: false,
   seed: '',
   instantMode: false,

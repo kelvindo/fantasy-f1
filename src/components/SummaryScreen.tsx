@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { DraftState, Driver } from '../types';
 import { DriverPhoto } from './DriverPhoto';
 import './SummaryScreen.css';
@@ -13,6 +14,18 @@ export const SummaryScreen = ({
   onRestartSamePlayers,
   onNewSession,
 }: SummaryScreenProps) => {
+  const [showDriverModal, setShowDriverModal] = useState(false);
+  const [modalDriver, setModalDriver] = useState<Driver | null>(null);
+
+  const handleInfoClick = (driver: Driver) => {
+    setModalDriver(driver);
+    setShowDriverModal(true);
+  };
+
+  const closeModal = () => {
+    setShowDriverModal(false);
+    setModalDriver(null);
+  };
   // Get assignments for each player
   const getPlayerAssignments = (playerId: string): Driver[] => {
     const playerAssignments = state.assignments.filter(a => a.playerId === playerId);
@@ -52,8 +65,9 @@ export const SummaryScreen = ({
                   {playerDrivers.map(driver => (
                     <div 
                       key={driver.id} 
-                      className="summary-driver-item"
+                      className="summary-driver-item clickable"
                       style={{ borderLeftColor: driver.teamColor }}
+                      onClick={() => handleInfoClick(driver)}
                     >
                       <DriverPhoto driver={driver} size="small" />
                       <div className="summary-driver-info">
@@ -78,8 +92,9 @@ export const SummaryScreen = ({
               {unassignedDrivers.map(driver => (
                 <div 
                   key={driver.id} 
-                  className="unassigned-driver"
+                  className="unassigned-driver clickable"
                   style={{ borderLeftColor: driver.teamColor }}
+                  onClick={() => handleInfoClick(driver)}
                 >
                   <span className="unassigned-driver-name">{driver.name}</span>
                   <span className="unassigned-driver-team" style={{ color: driver.teamColor }}>
@@ -101,6 +116,65 @@ export const SummaryScreen = ({
           New Session
         </button>
       </div>
+
+      {/* Driver Info Modal */}
+      {showDriverModal && modalDriver && (
+        <div className="modal-overlay" onClick={closeModal}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close-btn" onClick={closeModal}>
+              ×
+            </button>
+            <div className="modal-header">
+              <DriverPhoto driver={modalDriver} size="large" />
+              <div className="modal-header-info">
+                <h2 className="modal-driver-name">{modalDriver.name}</h2>
+                <div className="modal-driver-team" style={{ color: modalDriver.teamColor }}>
+                  {modalDriver.team}
+                </div>
+              </div>
+            </div>
+
+            <div className="modal-body">
+              <div className="driver-stats">
+                <div className="stat-item">
+                  <span className="stat-label">Age</span>
+                  <span className="stat-value">{modalDriver.age}</span>
+                </div>
+                <div className="stat-item">
+                  <span className="stat-label">Years in F1</span>
+                  <span className="stat-value">{modalDriver.yearsInF1}</span>
+                </div>
+                <div className="stat-item">
+                  <span className="stat-label">Nationality</span>
+                  <span className="stat-value">{modalDriver.nationality}</span>
+                </div>
+              </div>
+
+              <div className="driver-accolades">
+                <h4 className="details-section-title">Key Achievements</h4>
+                <div className="accolades-list">
+                  {modalDriver.accolades.map((accolade, index) => (
+                    <span key={index} className="accolade-badge" style={{ borderColor: modalDriver.teamColor }}>
+                      {accolade}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="driver-fun-facts">
+                <h4 className="details-section-title">Fun Facts</h4>
+                <ul className="fun-facts-list">
+                  {modalDriver.funFacts.map((fact, index) => (
+                    <li key={index} className="fun-fact-item">
+                      {fact}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

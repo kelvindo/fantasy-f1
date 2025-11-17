@@ -13,7 +13,15 @@ export const DRIVERS: Driver[] = [
     team: "McLaren",
     teamColor: "#FF8000",
     nationality: "United Kingdom",
-    photoUrl: getPhotoUrl("NOR")
+    photoUrl: getPhotoUrl("NOR"),
+    age: 25,
+    yearsInF1: 6,
+    accolades: ["1 Win", "15 Podiums", "6 Pole Positions"],
+    funFacts: [
+      "Started karting at age 7 and won the Kartmasters British Grand Prix",
+      "Known for his Twitch streaming and gaming content",
+      "Youngest British driver to score a podium in F1 history"
+    ]
   },
   {
     id: "PIA",
@@ -21,7 +29,15 @@ export const DRIVERS: Driver[] = [
     team: "McLaren",
     teamColor: "#FF8000",
     nationality: "Australia",
-    photoUrl: getPhotoUrl("PIA")
+    photoUrl: getPhotoUrl("PIA"),
+    age: 23,
+    yearsInF1: 2,
+    accolades: ["Formula 2 Champion (2021)", "Formula 3 Champion (2020)", "2 Sprint Wins"],
+    funFacts: [
+      "Won three consecutive championships: Formula Renault, F3, and F2",
+      "First driver to win F2 title as a rookie since Charles Leclerc",
+      "Born in Melbourne, Australia, home of the Australian Grand Prix"
+    ]
   },
   {
     id: "VER",
@@ -29,7 +45,15 @@ export const DRIVERS: Driver[] = [
     team: "Red Bull",
     teamColor: "#3671C6",
     nationality: "Netherlands",
-    photoUrl: getPhotoUrl("VER")
+    photoUrl: getPhotoUrl("VER"),
+    age: 27,
+    yearsInF1: 10,
+    accolades: ["4x World Champion", "60+ Wins", "40+ Pole Positions"],
+    funFacts: [
+      "Youngest driver to ever start an F1 race at 17 years old",
+      "Son of former F1 driver Jos Verstappen",
+      "Holds the record for most wins in a single season (19 wins in 2023)"
+    ]
   },
   {
     id: "TSU",
@@ -37,7 +61,15 @@ export const DRIVERS: Driver[] = [
     team: "Red Bull",
     teamColor: "#3671C6",
     nationality: "Japan",
-    photoUrl: getPhotoUrl("TSU")
+    photoUrl: getPhotoUrl("TSU"),
+    age: 24,
+    yearsInF1: 4,
+    accolades: ["Formula 2 Podium Finisher", "First Japanese driver in Red Bull since 2008"],
+    funFacts: [
+      "Known for his passionate radio messages and emotional reactions",
+      "Started racing at age 4 in karting",
+      "Moved to Italy at 18 to pursue racing career"
+    ]
   },
   {
     id: "RUS",
@@ -45,7 +77,15 @@ export const DRIVERS: Driver[] = [
     team: "Mercedes",
     teamColor: "#27F4D2",
     nationality: "United Kingdom",
-    photoUrl: getPhotoUrl("RUS")
+    photoUrl: getPhotoUrl("RUS"),
+    age: 26,
+    yearsInF1: 6,
+    accolades: ["1 Win", "11 Podiums", "1 Pole Position"],
+    funFacts: [
+      "Won the GP3 Series and Formula 2 championships back-to-back",
+      "Substituted for Lewis Hamilton at Mercedes in 2020 and nearly won",
+      "Known as 'Mr. Saturday' for his qualifying prowess"
+    ]
   },
   {
     id: "ANT",
@@ -53,7 +93,15 @@ export const DRIVERS: Driver[] = [
     team: "Mercedes",
     teamColor: "#27F4D2",
     nationality: "Italy",
-    photoUrl: getPhotoUrl("ANT")
+    photoUrl: getPhotoUrl("ANT"),
+    age: 18,
+    yearsInF1: 1,
+    accolades: ["Formula 2 Rookie", "Formula Regional European Champion (2023)"],
+    funFacts: [
+      "One of the most highly rated junior drivers in recent years",
+      "Won multiple karting championships before moving to single-seaters",
+      "Mercedes junior driver since age 11"
+    ]
   },
   {
     id: "LEC",
@@ -61,7 +109,15 @@ export const DRIVERS: Driver[] = [
     team: "Ferrari",
     teamColor: "#E8002D",
     nationality: "Monaco",
-    photoUrl: getPhotoUrl("LEC")
+    photoUrl: getPhotoUrl("LEC"),
+    age: 27,
+    yearsInF1: 7,
+    accolades: ["5 Wins", "32 Podiums", "23 Pole Positions"],
+    funFacts: [
+      "Born and raised in Monaco, the only F1 driver from the principality",
+      "Won GP3 and Formula 2 championships in consecutive years",
+      "Close friend of Jules Bianchi, who was his godfather's son"
+    ]
   },
   {
     id: "HAM",
@@ -69,7 +125,15 @@ export const DRIVERS: Driver[] = [
     team: "Ferrari",
     teamColor: "#E8002D",
     nationality: "United Kingdom",
-    photoUrl: getPhotoUrl("HAM")
+    photoUrl: getPhotoUrl("HAM"),
+    age: 40,
+    yearsInF1: 18,
+    accolades: ["7x World Champion", "103 Wins", "104 Pole Positions"],
+    funFacts: [
+      "Most successful F1 driver in history by race wins",
+      "First and only Black driver in Formula 1",
+      "Passionate about fashion, music, and environmental activism"
+    ]
   },
   {
     id: "ALB",
@@ -77,7 +141,15 @@ export const DRIVERS: Driver[] = [
     team: "Williams",
     teamColor: "#64C4FF",
     nationality: "Thailand",
-    photoUrl: getPhotoUrl("ALB")
+    photoUrl: getPhotoUrl("ALB"),
+    age: 28,
+    yearsInF1: 5,
+    accolades: ["2 Podiums", "Formula 2 Runner-up"],
+    funFacts: [
+      "Half-Thai, half-British heritage",
+      "Competed in karting against Max Verstappen as a child",
+      "Known for his calm demeanor and technical feedback"
+    ]
   },
   {
     id: "SAI",
@@ -85,7 +157,15 @@ export const DRIVERS: Driver[] = [
     team: "Williams",
     teamColor: "#64C4FF",
     nationality: "Spain",
-    photoUrl: getPhotoUrl("SAI")
+    photoUrl: getPhotoUrl("SAI"),
+    age: 30,
+    yearsInF1: 10,
+    accolades: ["3 Wins", "20 Podiums", "5 Pole Positions"],
+    funFacts: [
+      "Son of two-time World Rally Champion Carlos Sainz Sr.",
+      "Nicknamed 'Smooth Operator' for his consistent driving style",
+      "Won his first F1 race at Silverstone in 2022"
+    ]
   },
   {
     id: "LAW",
@@ -93,7 +173,15 @@ export const DRIVERS: Driver[] = [
     team: "Racing Bulls",
     teamColor: "#6692FF",
     nationality: "New Zealand",
-    photoUrl: getPhotoUrl("LAW")
+    photoUrl: getPhotoUrl("LAW"),
+    age: 22,
+    yearsInF1: 1,
+    accolades: ["Formula 2 Race Winner", "Super Formula Contender"],
+    funFacts: [
+      "First New Zealander in F1 since Brendon Hartley",
+      "Impressed in substitute appearances for AlphaTauri in 2023",
+      "Competed in Super Formula in Japan before F1"
+    ]
   },
   {
     id: "HAD",
@@ -101,7 +189,15 @@ export const DRIVERS: Driver[] = [
     team: "Racing Bulls",
     teamColor: "#6692FF",
     nationality: "France",
-    photoUrl: getPhotoUrl("HAD")
+    photoUrl: getPhotoUrl("HAD"),
+    age: 20,
+    yearsInF1: 1,
+    accolades: ["Formula 2 Race Winner", "Red Bull Junior Driver"],
+    funFacts: [
+      "Born in Paris, France",
+      "Won multiple races in Formula 2 as a rookie",
+      "Part of the Red Bull junior driver program"
+    ]
   },
   {
     id: "STR",
@@ -109,7 +205,15 @@ export const DRIVERS: Driver[] = [
     team: "Aston Martin",
     teamColor: "#229971",
     nationality: "Canada",
-    photoUrl: getPhotoUrl("STR")
+    photoUrl: getPhotoUrl("STR"),
+    age: 26,
+    yearsInF1: 8,
+    accolades: ["1 Pole Position", "3 Podiums", "Youngest F1 Pole Sitter"],
+    funFacts: [
+      "Son of Aston Martin owner Lawrence Stroll",
+      "Started karting at age 5",
+      "Youngest driver to score points in F1 at the time (2017)"
+    ]
   },
   {
     id: "ALO",
@@ -117,7 +221,15 @@ export const DRIVERS: Driver[] = [
     team: "Aston Martin",
     teamColor: "#229971",
     nationality: "Spain",
-    photoUrl: getPhotoUrl("ALO")
+    photoUrl: getPhotoUrl("ALO"),
+    age: 43,
+    yearsInF1: 22,
+    accolades: ["2x World Champion", "32 Wins", "22 Pole Positions"],
+    funFacts: [
+      "Oldest driver on the 2025 grid",
+      "Won Le Mans 24 Hours twice and competed in Indy 500",
+      "Known for his strategic racing and tire management skills"
+    ]
   },
   {
     id: "OCO",
@@ -125,7 +237,15 @@ export const DRIVERS: Driver[] = [
     team: "Haas",
     teamColor: "#B6BABD",
     nationality: "France",
-    photoUrl: getPhotoUrl("OCO")
+    photoUrl: getPhotoUrl("OCO"),
+    age: 28,
+    yearsInF1: 7,
+    accolades: ["1 Win", "3 Podiums", "GP3 Series Champion"],
+    funFacts: [
+      "Won his first F1 race at the 2021 Hungarian Grand Prix",
+      "Childhood friend and karting rival of Pierre Gasly",
+      "From a working-class family, funded early career through sponsorships"
+    ]
   },
   {
     id: "BEA",
@@ -133,7 +253,15 @@ export const DRIVERS: Driver[] = [
     team: "Haas",
     teamColor: "#B6BABD",
     nationality: "United Kingdom",
-    photoUrl: getPhotoUrl("BEA")
+    photoUrl: getPhotoUrl("BEA"),
+    age: 19,
+    yearsInF1: 1,
+    accolades: ["Formula 2 Race Winner", "F1 Debut Podium Contender"],
+    funFacts: [
+      "Made impressive F1 debut substituting for Carlos Sainz at Ferrari",
+      "Won multiple Formula 2 races in 2024",
+      "Ferrari Academy driver before joining Haas"
+    ]
   },
   {
     id: "HUL",
@@ -141,7 +269,15 @@ export const DRIVERS: Driver[] = [
     team: "Kick Sauber",
     teamColor: "#52E252",
     nationality: "Germany",
-    photoUrl: getPhotoUrl("HUL")
+    photoUrl: getPhotoUrl("HUL"),
+    age: 37,
+    yearsInF1: 13,
+    accolades: ["1 Pole Position", "Le Mans 24 Hours Winner"],
+    funFacts: [
+      "Holds the record for most F1 starts without a podium",
+      "Won Le Mans 24 Hours in 2015 with Porsche",
+      "Known for his consistency and technical feedback"
+    ]
   },
   {
     id: "BOR",
@@ -149,7 +285,15 @@ export const DRIVERS: Driver[] = [
     team: "Kick Sauber",
     teamColor: "#52E252",
     nationality: "Brazil",
-    photoUrl: getPhotoUrl("BOR")
+    photoUrl: getPhotoUrl("BOR"),
+    age: 20,
+    yearsInF1: 1,
+    accolades: ["Formula 3 Champion (2023)", "F1 Rookie"],
+    funFacts: [
+      "Won Formula 3 championship as a rookie",
+      "First Brazilian driver in F1 since Felipe Massa",
+      "Part of the Alpine Academy before joining Sauber"
+    ]
   },
   {
     id: "GAS",
@@ -157,7 +301,15 @@ export const DRIVERS: Driver[] = [
     team: "Alpine",
     teamColor: "#FF87BC",
     nationality: "France",
-    photoUrl: getPhotoUrl("GAS")
+    photoUrl: getPhotoUrl("GAS"),
+    age: 28,
+    yearsInF1: 7,
+    accolades: ["1 Win", "4 Podiums", "GP2 Series Champion"],
+    funFacts: [
+      "Won the 2020 Italian Grand Prix at Monza",
+      "Childhood friend of Esteban Ocon, both from Normandy",
+      "Competed in Formula E before returning to F1"
+    ]
   },
   {
     id: "COL",
@@ -165,7 +317,15 @@ export const DRIVERS: Driver[] = [
     team: "Alpine",
     teamColor: "#FF87BC",
     nationality: "Argentina",
-    photoUrl: getPhotoUrl("COL")
+    photoUrl: getPhotoUrl("COL"),
+    age: 21,
+    yearsInF1: 1,
+    accolades: ["Formula 3 Race Winner", "F1 Rookie"],
+    funFacts: [
+      "First Argentine driver in F1 since Gastón Mazzacane",
+      "Won races in Formula 3 and Formula Regional",
+      "Part of the Williams Driver Academy before joining Alpine"
+    ]
   }
 ];
 
