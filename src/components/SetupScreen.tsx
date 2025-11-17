@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Player } from '../types';
+import { RulesModal } from './RulesModal';
 import './SetupScreen.css';
 
 interface SetupScreenProps {
@@ -16,6 +17,7 @@ export const SetupScreen = ({ players, seed, instantMode, onSetPlayers, onSetSee
   const [playerNames, setPlayerNames] = useState<string[]>(players.length > 0 ? players.map(p => p.name) : ['']);
   const [seedInput, setSeedInput] = useState<string>(seed);
   const [error, setError] = useState<string>('');
+  const [showRulesModal, setShowRulesModal] = useState(false);
 
   // Reset seed input when seed changes (e.g., when starting new draft)
   useEffect(() => {
@@ -91,7 +93,16 @@ export const SetupScreen = ({ players, seed, instantMode, onSetPlayers, onSetSee
   return (
     <div className="setup-screen">
       <div className="setup-card">
-        <h1 className="setup-title">F1 Driver Lottery</h1>
+        <div className="setup-header">
+          <h1 className="setup-title">F1 Driver Lottery</h1>
+          <button 
+            onClick={() => setShowRulesModal(true)}
+            className="rules-btn"
+            title="View Rules & Awards"
+          >
+            📋 Rules & Awards
+          </button>
+        </div>
         <p className="setup-description">
           Enter player names below. Each player will be randomly assigned drivers for today's race.
         </p>
@@ -180,6 +191,11 @@ export const SetupScreen = ({ players, seed, instantMode, onSetPlayers, onSetSee
           Start Draft
         </button>
       </div>
+
+      {/* Rules & Awards Modal */}
+      {showRulesModal && (
+        <RulesModal onClose={() => setShowRulesModal(false)} />
+      )}
     </div>
   );
 };
