@@ -7,8 +7,8 @@ const getPhotoUrl = (driverId: string): string => {
 };
 
 // Helper function to get additional photo URLs
-const getAdditionalPhotoUrl = (driverId: string, type: 'partner' | 'street' | 'attractive'): string => {
-  return `/images/drivers/${driverId.toLowerCase()}_${type}.jpg`;
+const getAdditionalPhotoUrl = (driverId: string, photoNumber: 1 | 2 | 3): string => {
+  return `/images/drivers/${driverId.toLowerCase()}${photoNumber}.jpg`;
 };
 
 export const DRIVERS: Driver[] = [
@@ -20,12 +20,13 @@ export const DRIVERS: Driver[] = [
     nationality: "United Kingdom",
     photoUrl: getPhotoUrl("NOR"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("NOR", "partner"),
-      streetClothes: getAdditionalPhotoUrl("NOR", "street"),
-      attractive: getAdditionalPhotoUrl("NOR", "attractive"),
+      photo1: getAdditionalPhotoUrl("NOR", 1),
+      photo2: getAdditionalPhotoUrl("NOR", 2),
+      photo3: getAdditionalPhotoUrl("NOR", 3),
     },
-    age: 25,
-    yearsInF1: 6,
+    dateOfBirth: "1999-11-13",
+    debutYear: 2019,
+    interests: ["gaming/streaming", "Quadrant esports ownership", "golf"],
     partner: {
       name: "Margarida Corceiro",
       nationality: "Portuguese",
@@ -34,11 +35,11 @@ export const DRIVERS: Driver[] = [
       relationshipLength: "Rumoured since 2023–2024",
       status: "speculated"
     },
-    accolades: ["1 Win", "15 Podiums", "6 Pole Positions"],
+    accolades: ["Multiple Grand Prix winner", "DHL Fastest Lap Award"],
     funFacts: [
-      "Started karting at age 7 and won the Kartmasters British Grand Prix",
-      "Known for his Twitch streaming and gaming content",
-      "Youngest British driver to score a podium in F1 history"
+      "He is ambidextrous—writes left-handed but drives right-handed.",
+      "He owns the lifestyle & esports brand Quadrant.",
+      "Was one of the youngest drivers ever signed to McLaren's academy."
     ]
   },
   {
@@ -49,12 +50,13 @@ export const DRIVERS: Driver[] = [
     nationality: "Australia",
     photoUrl: getPhotoUrl("PIA"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("PIA", "partner"),
-      streetClothes: getAdditionalPhotoUrl("PIA", "street"),
-      attractive: getAdditionalPhotoUrl("PIA", "attractive"),
+      photo1: getAdditionalPhotoUrl("PIA", 1),
+      photo2: getAdditionalPhotoUrl("PIA", 2),
+      photo3: getAdditionalPhotoUrl("PIA", 3),
     },
-    age: 23,
-    yearsInF1: 2,
+    dateOfBirth: "2001-04-06",
+    debutYear: 2023,
+    interests: ["gaming", "cooking", "Australian football", "cricket"],
     partner: {
       name: "Lily Zneimer",
       nationality: "British",
@@ -63,11 +65,11 @@ export const DRIVERS: Driver[] = [
       relationshipLength: "Since school years (~2018)",
       status: "confirmed"
     },
-    accolades: ["Formula 2 Champion (2021)", "Formula 3 Champion (2020)", "2 Sprint Wins"],
+    accolades: ["F2 Champion", "F3 Champion"],
     funFacts: [
-      "Won three consecutive championships: Formula Renault, F3, and F2",
-      "First driver to win F2 title as a rookie since Charles Leclerc",
-      "Born in Melbourne, Australia, home of the Australian Grand Prix"
+      "Started racing remote-controlled cars before karting.",
+      "Moved from Australia to the UK at age 14 for racing.",
+      "Won three major junior titles in consecutive years."
     ]
   },
   {
@@ -78,12 +80,13 @@ export const DRIVERS: Driver[] = [
     nationality: "Netherlands",
     photoUrl: getPhotoUrl("VER"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("VER", "partner"),
-      streetClothes: getAdditionalPhotoUrl("VER", "street"),
-      attractive: getAdditionalPhotoUrl("VER", "attractive"),
+      photo1: getAdditionalPhotoUrl("VER", 1),
+      photo2: getAdditionalPhotoUrl("VER", 2),
+      photo3: getAdditionalPhotoUrl("VER", 3),
     },
-    age: 27,
-    yearsInF1: 10,
+    dateOfBirth: "1997-09-30",
+    debutYear: 2015,
+    interests: ["sim racing", "endurance racing", "team ownership"],
     partner: {
       name: "Kelly Piquet",
       nationality: "Brazilian",
@@ -92,11 +95,11 @@ export const DRIVERS: Driver[] = [
       relationshipLength: "Since ~2020/2021",
       status: "confirmed"
     },
-    accolades: ["4x World Champion", "60+ Wins", "40+ Pole Positions"],
+    accolades: ["4× F1 World Champion", "Most wins in a season", "Youngest race winner"],
     funFacts: [
-      "Youngest driver to ever start an F1 race at 17 years old",
-      "Son of former F1 driver Jos Verstappen",
-      "Holds the record for most wins in a single season (19 wins in 2023)"
+      "Youngest driver to ever race in F1 at 17 years old.",
+      "Grew up training on deliberately soaked kart tracks.",
+      "Competes seriously in high-level sim races."
     ]
   },
   {
@@ -107,18 +110,19 @@ export const DRIVERS: Driver[] = [
     nationality: "Japan",
     photoUrl: getPhotoUrl("TSU"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("TSU", "partner"),
-      streetClothes: getAdditionalPhotoUrl("TSU", "street"),
-      attractive: getAdditionalPhotoUrl("TSU", "attractive"),
+      photo1: getAdditionalPhotoUrl("TSU", 1),
+      photo2: getAdditionalPhotoUrl("TSU", 2),
+      photo3: getAdditionalPhotoUrl("TSU", 3),
     },
-    age: 24,
-    yearsInF1: 4,
+    dateOfBirth: "2000-05-11",
+    debutYear: 2021,
+    interests: ["food culture", "sim racing", "training in Italy"],
     partner: undefined,
-    accolades: ["Formula 2 Podium Finisher", "First Japanese driver in Red Bull since 2008"],
+    accolades: ["Consistent midfield points scorer"],
     funFacts: [
-      "Known for his passionate radio messages and emotional reactions",
-      "Started racing at age 4 in karting",
-      "Moved to Italy at 18 to pursue racing career"
+      "Moved to Italy at 20 and learned to cook from his team.",
+      "Loves Japanese cuisine and spicy food.",
+      "Kart number inspired by Valentino Rossi."
     ]
   },
   {
@@ -129,12 +133,13 @@ export const DRIVERS: Driver[] = [
     nationality: "United Kingdom",
     photoUrl: getPhotoUrl("RUS"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("RUS", "partner"),
-      streetClothes: getAdditionalPhotoUrl("RUS", "street"),
-      attractive: getAdditionalPhotoUrl("RUS", "attractive"),
+      photo1: getAdditionalPhotoUrl("RUS", 1),
+      photo2: getAdditionalPhotoUrl("RUS", 2),
+      photo3: getAdditionalPhotoUrl("RUS", 3),
     },
-    age: 26,
-    yearsInF1: 6,
+    dateOfBirth: "1998-02-15",
+    debutYear: 2019,
+    interests: ["fitness science", "simulator work", "data-driven training"],
     partner: {
       name: "Carmen Montero Mundt",
       nationality: "Spanish",
@@ -143,11 +148,11 @@ export const DRIVERS: Driver[] = [
       relationshipLength: "Since 2020",
       status: "confirmed"
     },
-    accolades: ["1 Win", "11 Podiums", "1 Pole Position"],
+    accolades: ["Grand Prix winner", "Strong qualifying record"],
     funFacts: [
-      "Won the GP3 Series and Formula 2 championships back-to-back",
-      "Substituted for Lewis Hamilton at Mercedes in 2020 and nearly won",
-      "Known as 'Mr. Saturday' for his qualifying prowess"
+      "Used to race Lando Norris in iRacing leagues.",
+      "Extremely meticulous about nutrition and fitness.",
+      "Worked at his father's kart shop as a kid."
     ]
   },
   {
@@ -158,12 +163,13 @@ export const DRIVERS: Driver[] = [
     nationality: "Italy",
     photoUrl: getPhotoUrl("ANT"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("ANT", "partner"),
-      streetClothes: getAdditionalPhotoUrl("ANT", "street"),
-      attractive: getAdditionalPhotoUrl("ANT", "attractive"),
+      photo1: getAdditionalPhotoUrl("ANT", 1),
+      photo2: getAdditionalPhotoUrl("ANT", 2),
+      photo3: getAdditionalPhotoUrl("ANT", 3),
     },
-    age: 18,
-    yearsInF1: 1,
+    dateOfBirth: "2006-08-25",
+    debutYear: 2025,
+    interests: ["football", "karting tech", "youth development"],
     partner: {
       name: "Eliska Babickova",
       nationality: "Czech",
@@ -172,11 +178,11 @@ export const DRIVERS: Driver[] = [
       relationshipLength: "Since ~2023",
       status: "confirmed"
     },
-    accolades: ["Formula 2 Rookie", "Formula Regional European Champion (2023)"],
+    accolades: ["F4, FRECA, F3 champion"],
     funFacts: [
-      "One of the most highly rated junior drivers in recent years",
-      "Won multiple karting championships before moving to single-seaters",
-      "Mercedes junior driver since age 11"
+      "Won his first kart race at age 7.",
+      "Frequently compared to Verstappen for his driving style.",
+      "Fluent in Italian and English."
     ]
   },
   {
@@ -187,12 +193,13 @@ export const DRIVERS: Driver[] = [
     nationality: "Monaco",
     photoUrl: getPhotoUrl("LEC"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("LEC", "partner"),
-      streetClothes: getAdditionalPhotoUrl("LEC", "street"),
-      attractive: getAdditionalPhotoUrl("LEC", "attractive"),
+      photo1: getAdditionalPhotoUrl("LEC", 1),
+      photo2: getAdditionalPhotoUrl("LEC", 2),
+      photo3: getAdditionalPhotoUrl("LEC", 3),
     },
-    age: 27,
-    yearsInF1: 7,
+    dateOfBirth: "1997-10-16",
+    debutYear: 2018,
+    interests: ["fashion", "piano composition", "food entrepreneurship"],
     partner: {
       name: "Alexandra Saint Mleux",
       nationality: "French",
@@ -201,11 +208,11 @@ export const DRIVERS: Driver[] = [
       relationshipLength: "Since 2023",
       status: "confirmed"
     },
-    accolades: ["5 Wins", "32 Podiums", "23 Pole Positions"],
+    accolades: ["Monaco GP winner", "FIA Pole Trophy winner"],
     funFacts: [
-      "Born and raised in Monaco, the only F1 driver from the principality",
-      "Won GP3 and Formula 2 championships in consecutive years",
-      "Close friend of Jules Bianchi, who was his godfather's son"
+      "He speaks French, Italian, and English.",
+      "He composes and records piano music.",
+      "He chose number 16 because 1+6=7, his lucky number."
     ]
   },
   {
@@ -216,18 +223,19 @@ export const DRIVERS: Driver[] = [
     nationality: "United Kingdom",
     photoUrl: getPhotoUrl("HAM"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("HAM", "partner"),
-      streetClothes: getAdditionalPhotoUrl("HAM", "street"),
-      attractive: getAdditionalPhotoUrl("HAM", "attractive"),
+      photo1: getAdditionalPhotoUrl("HAM", 1),
+      photo2: getAdditionalPhotoUrl("HAM", 2),
+      photo3: getAdditionalPhotoUrl("HAM", 3),
     },
-    age: 40,
-    yearsInF1: 18,
+    dateOfBirth: "1985-01-07",
+    debutYear: 2007,
+    interests: ["fashion", "music", "entrepreneurship", "philanthropy"],
     partner: undefined,
-    accolades: ["7x World Champion", "103 Wins", "104 Pole Positions"],
+    accolades: ["7× F1 World Champion", "Most wins in F1 history"],
     funFacts: [
-      "Most successful F1 driver in history by race wins",
-      "First and only Black driver in Formula 1",
-      "Passionate about fashion, music, and environmental activism"
+      "Plays piano and guitar; has recorded music.",
+      "Co-owns the vegan chain Neat Burger.",
+      "Voiced a character in the Cars movies."
     ]
   },
   {
@@ -238,12 +246,13 @@ export const DRIVERS: Driver[] = [
     nationality: "Thailand",
     photoUrl: getPhotoUrl("ALB"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("ALB", "partner"),
-      streetClothes: getAdditionalPhotoUrl("ALB", "street"),
-      attractive: getAdditionalPhotoUrl("ALB", "attractive"),
+      photo1: getAdditionalPhotoUrl("ALB", 1),
+      photo2: getAdditionalPhotoUrl("ALB", 2),
+      photo3: getAdditionalPhotoUrl("ALB", 3),
     },
-    age: 28,
-    yearsInF1: 5,
+    dateOfBirth: "1996-03-23",
+    debutYear: 2019,
+    interests: ["esports", "streaming", "golf"],
     partner: {
       name: "Lily Muni He",
       nationality: "Chinese-American",
@@ -252,11 +261,11 @@ export const DRIVERS: Driver[] = [
       relationshipLength: "Since 2019",
       status: "confirmed"
     },
-    accolades: ["2 Podiums", "Formula 2 Runner-up"],
+    accolades: ["Multiple podium finisher"],
     funFacts: [
-      "Half-Thai, half-British heritage",
-      "Competed in karting against Max Verstappen as a child",
-      "Known for his calm demeanor and technical feedback"
+      "Grew up on a farm surrounded by animals.",
+      "Nearly became a professional gamer.",
+      "Holds dual Thai–British heritage."
     ]
   },
   {
@@ -267,12 +276,13 @@ export const DRIVERS: Driver[] = [
     nationality: "Spain",
     photoUrl: getPhotoUrl("SAI"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("SAI", "partner"),
-      streetClothes: getAdditionalPhotoUrl("SAI", "street"),
-      attractive: getAdditionalPhotoUrl("SAI", "attractive"),
+      photo1: getAdditionalPhotoUrl("SAI", 1),
+      photo2: getAdditionalPhotoUrl("SAI", 2),
+      photo3: getAdditionalPhotoUrl("SAI", 3),
     },
-    age: 30,
-    yearsInF1: 10,
+    dateOfBirth: "1994-09-01",
+    debutYear: 2015,
+    interests: ["golf", "esports investment", "brand partnerships"],
     partner: {
       name: "Rebecca Donaldson",
       nationality: "Scottish",
@@ -281,11 +291,11 @@ export const DRIVERS: Driver[] = [
       relationshipLength: "Since 2023",
       status: "confirmed"
     },
-    accolades: ["3 Wins", "20 Podiums", "5 Pole Positions"],
+    accolades: ["Multiple Grand Prix winner", "British GP winner"],
     funFacts: [
-      "Son of two-time World Rally Champion Carlos Sainz Sr.",
-      "Nicknamed 'Smooth Operator' for his consistent driving style",
-      "Won his first F1 race at Silverstone in 2022"
+      "Son of a 2× World Rally Champion.",
+      "Speaks Spanish, English, and Italian fluently.",
+      "Excellent golfer and regularly plays with other drivers."
     ]
   },
   {
@@ -296,12 +306,13 @@ export const DRIVERS: Driver[] = [
     nationality: "New Zealand",
     photoUrl: getPhotoUrl("LAW"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("LAW", "partner"),
-      streetClothes: getAdditionalPhotoUrl("LAW", "street"),
-      attractive: getAdditionalPhotoUrl("LAW", "attractive"),
+      photo1: getAdditionalPhotoUrl("LAW", 1),
+      photo2: getAdditionalPhotoUrl("LAW", 2),
+      photo3: getAdditionalPhotoUrl("LAW", 3),
     },
-    age: 22,
-    yearsInF1: 1,
+    dateOfBirth: "2002-02-11",
+    debutYear: 2025,
+    interests: ["karate", "sim coaching", "junior driver development"],
     partner: {
       name: "Hannah St John",
       nationality: "New Zealander",
@@ -309,11 +320,11 @@ export const DRIVERS: Driver[] = [
       relationshipLength: "Since ~2024",
       status: "confirmed"
     },
-    accolades: ["Formula 2 Race Winner", "Super Formula Contender"],
+    accolades: ["Notable rookie performances"],
     funFacts: [
-      "First New Zealander in F1 since Brendon Hartley",
-      "Impressed in substitute appearances for AlphaTauri in 2023",
-      "Competed in Super Formula in Japan before F1"
+      "Has a black belt in karate.",
+      "Started Formula First after earning a scholarship at 13.",
+      "Has coached sim racers professionally."
     ]
   },
   {
@@ -324,12 +335,13 @@ export const DRIVERS: Driver[] = [
     nationality: "France",
     photoUrl: getPhotoUrl("HAD"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("HAD", "partner"),
-      streetClothes: getAdditionalPhotoUrl("HAD", "street"),
-      attractive: getAdditionalPhotoUrl("HAD", "attractive"),
+      photo1: getAdditionalPhotoUrl("HAD", 1),
+      photo2: getAdditionalPhotoUrl("HAD", 2),
+      photo3: getAdditionalPhotoUrl("HAD", 3),
     },
-    age: 20,
-    yearsInF1: 1,
+    dateOfBirth: "2004-09-28",
+    debutYear: 2025,
+    interests: ["aggressive racecraft", "French motorsport", "youth karting"],
     partner: {
       name: "Lauren Fitzsimmons",
       nationality: "British",
@@ -337,11 +349,11 @@ export const DRIVERS: Driver[] = [
       relationshipLength: "Rumoured 2024–2025",
       status: "speculated"
     },
-    accolades: ["Formula 2 Race Winner", "Red Bull Junior Driver"],
+    accolades: ["F2 race winner"],
     funFacts: [
-      "Born in Paris, France",
-      "Won multiple races in Formula 2 as a rookie",
-      "Part of the Red Bull junior driver program"
+      "Of French-Algerian heritage.",
+      "Known for his all-or-nothing overtaking style.",
+      "Trained at the same Paris kart track as Leclerc and Gasly."
     ]
   },
   {
@@ -352,18 +364,19 @@ export const DRIVERS: Driver[] = [
     nationality: "Canada",
     photoUrl: getPhotoUrl("STR"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("STR", "partner"),
-      streetClothes: getAdditionalPhotoUrl("STR", "street"),
-      attractive: getAdditionalPhotoUrl("STR", "attractive"),
+      photo1: getAdditionalPhotoUrl("STR", 1),
+      photo2: getAdditionalPhotoUrl("STR", 2),
+      photo3: getAdditionalPhotoUrl("STR", 3),
     },
-    age: 26,
-    yearsInF1: 8,
+    dateOfBirth: "1998-10-29",
+    debutYear: 2017,
+    interests: ["watch collecting", "fashion", "luxury brands"],
     partner: undefined,
-    accolades: ["1 Pole Position", "3 Podiums", "Youngest F1 Pole Sitter"],
+    accolades: ["Multiple podiums", "Front-row qualifier"],
     funFacts: [
-      "Son of Aston Martin owner Lawrence Stroll",
-      "Started karting at age 5",
-      "Youngest driver to score points in F1 at the time (2017)"
+      "Started karting at age 5.",
+      "Speaks both English and French.",
+      "Has one of the largest watch collections on the grid."
     ]
   },
   {
@@ -374,12 +387,13 @@ export const DRIVERS: Driver[] = [
     nationality: "Spain",
     photoUrl: getPhotoUrl("ALO"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("ALO", "partner"),
-      streetClothes: getAdditionalPhotoUrl("ALO", "street"),
-      attractive: getAdditionalPhotoUrl("ALO", "attractive"),
+      photo1: getAdditionalPhotoUrl("ALO", 1),
+      photo2: getAdditionalPhotoUrl("ALO", 2),
+      photo3: getAdditionalPhotoUrl("ALO", 3),
     },
-    age: 43,
-    yearsInF1: 22,
+    dateOfBirth: "1981-07-29",
+    debutYear: 2001,
+    interests: ["triathlon", "kart circuit ownership", "media"],
     partner: {
       name: "Melissa Jiménez",
       nationality: "Spanish",
@@ -388,11 +402,11 @@ export const DRIVERS: Driver[] = [
       relationshipLength: "Since 2022–2023",
       status: "confirmed"
     },
-    accolades: ["2x World Champion", "32 Wins", "22 Pole Positions"],
+    accolades: ["2× F1 World Champion", "Le Mans winner"],
     funFacts: [
-      "Oldest driver on the 2025 grid",
-      "Won Le Mans 24 Hours twice and competed in Indy 500",
-      "Known for his strategic racing and tire management skills"
+      "His first kart used a lawnmower engine made by his father.",
+      "Has completed Ironman-level triathlons.",
+      "One of the few drivers to win in F1, Le Mans, and Daytona."
     ]
   },
   {
@@ -403,12 +417,13 @@ export const DRIVERS: Driver[] = [
     nationality: "France",
     photoUrl: getPhotoUrl("OCO"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("OCO", "partner"),
-      streetClothes: getAdditionalPhotoUrl("OCO", "street"),
-      attractive: getAdditionalPhotoUrl("OCO", "attractive"),
+      photo1: getAdditionalPhotoUrl("OCO", 1),
+      photo2: getAdditionalPhotoUrl("OCO", 2),
+      photo3: getAdditionalPhotoUrl("OCO", 3),
     },
-    age: 28,
-    yearsInF1: 7,
+    dateOfBirth: "1996-09-17",
+    debutYear: 2016,
+    interests: ["fitness", "charity", "youth racing development"],
     partner: {
       name: "Flavy Barla",
       nationality: "French",
@@ -416,11 +431,11 @@ export const DRIVERS: Driver[] = [
       relationshipLength: "Rumoured since ~2023",
       status: "speculated"
     },
-    accolades: ["1 Win", "3 Podiums", "GP3 Series Champion"],
+    accolades: ["Hungarian GP winner"],
     funFacts: [
-      "Won his first F1 race at the 2021 Hungarian Grand Prix",
-      "Childhood friend and karting rival of Pierre Gasly",
-      "From a working-class family, funded early career through sponsorships"
+      "His family lived in a camper van to support his racing career.",
+      "Fluent in French, English, and Spanish.",
+      "Known in the paddock for exceptional discipline."
     ]
   },
   {
@@ -431,12 +446,13 @@ export const DRIVERS: Driver[] = [
     nationality: "United Kingdom",
     photoUrl: getPhotoUrl("BEA"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("BEA", "partner"),
-      streetClothes: getAdditionalPhotoUrl("BEA", "street"),
-      attractive: getAdditionalPhotoUrl("BEA", "attractive"),
+      photo1: getAdditionalPhotoUrl("BEA", 1),
+      photo2: getAdditionalPhotoUrl("BEA", 2),
+      photo3: getAdditionalPhotoUrl("BEA", 3),
     },
-    age: 19,
-    yearsInF1: 1,
+    dateOfBirth: "2005-05-08",
+    debutYear: 2025,
+    interests: ["brand development", "youth karting", "sim racing"],
     partner: {
       name: "Alicia Torriani",
       nationality: "Italian",
@@ -444,11 +460,11 @@ export const DRIVERS: Driver[] = [
       relationshipLength: "Rumoured 2024–2025",
       status: "speculated"
     },
-    accolades: ["Formula 2 Race Winner", "F1 Debut Podium Contender"],
+    accolades: ["F3 Champion", "F1 debut points"],
     funFacts: [
-      "Made impressive F1 debut substituting for Carlos Sainz at Ferrari",
-      "Won multiple Formula 2 races in 2024",
-      "Ferrari Academy driver before joining Haas"
+      "Won both German and Italian F4 in the same year.",
+      "Youngest driver to race in an official Ferrari session.",
+      "Started karting at age 8 using a friend's kart."
     ]
   },
   {
@@ -459,12 +475,13 @@ export const DRIVERS: Driver[] = [
     nationality: "Germany",
     photoUrl: getPhotoUrl("HUL"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("HUL", "partner"),
-      streetClothes: getAdditionalPhotoUrl("HUL", "street"),
-      attractive: getAdditionalPhotoUrl("HUL", "attractive"),
+      photo1: getAdditionalPhotoUrl("HUL", 1),
+      photo2: getAdditionalPhotoUrl("HUL", 2),
+      photo3: getAdditionalPhotoUrl("HUL", 3),
     },
-    age: 37,
-    yearsInF1: 13,
+    dateOfBirth: "1987-08-19",
+    debutYear: 2010,
+    interests: ["endurance racing", "sim racing", "driver coaching"],
     partner: {
       name: "Eglė Ruskyte",
       nationality: "Lithuanian",
@@ -473,11 +490,11 @@ export const DRIVERS: Driver[] = [
       relationshipLength: "Since ~2015; married",
       status: "confirmed"
     },
-    accolades: ["1 Pole Position", "Le Mans 24 Hours Winner"],
+    accolades: ["Le Mans 24h winner"],
     funFacts: [
-      "Holds the record for most F1 starts without a podium",
-      "Won Le Mans 24 Hours in 2015 with Porsche",
-      "Known for his consistency and technical feedback"
+      "Won Le Mans on his debut.",
+      "Once worked as a freight forwarder.",
+      "Holds record for most F1 starts without a podium."
     ]
   },
   {
@@ -488,12 +505,13 @@ export const DRIVERS: Driver[] = [
     nationality: "Brazil",
     photoUrl: getPhotoUrl("BOR"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("BOR", "partner"),
-      streetClothes: getAdditionalPhotoUrl("BOR", "street"),
-      attractive: getAdditionalPhotoUrl("BOR", "attractive"),
+      photo1: getAdditionalPhotoUrl("BOR", 1),
+      photo2: getAdditionalPhotoUrl("BOR", 2),
+      photo3: getAdditionalPhotoUrl("BOR", 3),
     },
-    age: 20,
-    yearsInF1: 1,
+    dateOfBirth: "2004-10-14",
+    debutYear: 2025,
+    interests: ["karting coaching", "youth programs", "Brazilian motorsport"],
     partner: {
       name: "Isabella Bernardini",
       nationality: "Brazilian",
@@ -501,11 +519,11 @@ export const DRIVERS: Driver[] = [
       relationshipLength: "Rumoured 2024–2025",
       status: "speculated"
     },
-    accolades: ["Formula 3 Champion (2023)", "F1 Rookie"],
+    accolades: ["F2 Champion"],
     funFacts: [
-      "Won Formula 3 championship as a rookie",
-      "First Brazilian driver in F1 since Felipe Massa",
-      "Part of the Alpine Academy before joining Sauber"
+      "Coached by Fernando Alonso in his junior years.",
+      "Moved to Europe at 13 to pursue racing.",
+      "Won his first major kart title at age 8."
     ]
   },
   {
@@ -516,12 +534,13 @@ export const DRIVERS: Driver[] = [
     nationality: "France",
     photoUrl: getPhotoUrl("GAS"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("GAS", "partner"),
-      streetClothes: getAdditionalPhotoUrl("GAS", "street"),
-      attractive: getAdditionalPhotoUrl("GAS", "attractive"),
+      photo1: getAdditionalPhotoUrl("GAS", 1),
+      photo2: getAdditionalPhotoUrl("GAS", 2),
+      photo3: getAdditionalPhotoUrl("GAS", 3),
     },
-    age: 28,
-    yearsInF1: 7,
+    dateOfBirth: "1996-02-07",
+    debutYear: 2017,
+    interests: ["social media", "esports", "karting business"],
     partner: {
       name: "Francisca (Kika) Gomes",
       nationality: "Portuguese",
@@ -530,11 +549,11 @@ export const DRIVERS: Driver[] = [
       relationshipLength: "Since ~2022",
       status: "confirmed"
     },
-    accolades: ["1 Win", "4 Podiums", "GP2 Series Champion"],
+    accolades: ["Italian GP winner"],
     funFacts: [
-      "Won the 2020 Italian Grand Prix at Monza",
-      "Childhood friend of Esteban Ocon, both from Normandy",
-      "Competed in Formula E before returning to F1"
+      "Almost pursued competitive skiing.",
+      "Speaks French, English, and Italian.",
+      "Is very superstitious about race-day routines."
     ]
   },
   {
@@ -545,18 +564,19 @@ export const DRIVERS: Driver[] = [
     nationality: "Argentina",
     photoUrl: getPhotoUrl("COL"),
     additionalPhotos: {
-      partner: getAdditionalPhotoUrl("COL", "partner"),
-      streetClothes: getAdditionalPhotoUrl("COL", "street"),
-      attractive: getAdditionalPhotoUrl("COL", "attractive"),
+      photo1: getAdditionalPhotoUrl("COL", 1),
+      photo2: getAdditionalPhotoUrl("COL", 2),
+      photo3: getAdditionalPhotoUrl("COL", 3),
     },
-    age: 21,
-    yearsInF1: 1,
+    dateOfBirth: "2003-05-27",
+    debutYear: 2025,
+    interests: ["Latin American motorsport", "calm race strategy"],
     partner: undefined,
-    accolades: ["Formula 3 Race Winner", "F1 Rookie"],
+    accolades: ["F2 race winner"],
     funFacts: [
-      "First Argentine driver in F1 since Gastón Mazzacane",
-      "Won races in Formula 3 and Formula Regional",
-      "Part of the Williams Driver Academy before joining Alpine"
+      "Among the first Argentine drivers in F1 since the 1980s.",
+      "Won the Formula Renault Eurocup rookie title.",
+      "Known for his exceptionally calm radio messages."
     ]
   }
 ];

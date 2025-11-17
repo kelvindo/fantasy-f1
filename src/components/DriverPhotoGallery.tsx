@@ -11,9 +11,9 @@ export const DriverPhotoGallery = ({ driver }: DriverPhotoGalleryProps) => {
   const [imageErrors, setImageErrors] = useState<Set<string>>(new Set());
 
   const photos = driver.additionalPhotos ? [
-    { url: driver.additionalPhotos.partner, label: 'With Partner', type: 'partner' },
-    { url: driver.additionalPhotos.streetClothes, label: 'Street Style', type: 'street' },
-    { url: driver.additionalPhotos.attractive, label: 'Portrait', type: 'attractive' },
+    { url: driver.additionalPhotos.photo1, label: 'Photo 1', type: 'photo1' },
+    { url: driver.additionalPhotos.photo2, label: 'Photo 2', type: 'photo2' },
+    { url: driver.additionalPhotos.photo3, label: 'Photo 3', type: 'photo3' },
   ].filter(p => p.url) : [];
 
   if (photos.length === 0) return null;

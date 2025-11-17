@@ -8,7 +8,29 @@ interface DriverModalProps {
   onClose: () => void;
 }
 
+// Helper function to calculate age from date of birth
+const calculateAge = (dateOfBirth: string | undefined): number | null => {
+  if (!dateOfBirth) return null;
+  const birthDate = new Date(dateOfBirth);
+  const today = new Date();
+  let age = today.getFullYear() - birthDate.getFullYear();
+  const monthDiff = today.getMonth() - birthDate.getMonth();
+  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+    age--;
+  }
+  return age;
+};
+
+// Helper function to calculate years in F1 from debut year
+const calculateYearsInF1 = (debutYear: number | undefined): number | null => {
+  if (!debutYear) return null;
+  const currentYear = new Date().getFullYear();
+  return currentYear - debutYear + 1; // +1 because they're in their current year
+};
+
 export const DriverModal = ({ driver, onClose }: DriverModalProps) => {
+  const age = calculateAge(driver.dateOfBirth);
+  const yearsInF1 = calculateYearsInF1(driver.debutYear);
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
@@ -27,14 +49,18 @@ export const DriverModal = ({ driver, onClose }: DriverModalProps) => {
 
         <div className="modal-body">
           <div className="driver-stats">
-            <div className="stat-item">
-              <span className="stat-label">Age</span>
-              <span className="stat-value">{driver.age}</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-label">Years in F1</span>
-              <span className="stat-value">{driver.yearsInF1}</span>
-            </div>
+            {age !== null && (
+              <div className="stat-item">
+                <span className="stat-label">Age</span>
+                <span className="stat-value">{age}</span>
+              </div>
+            )}
+            {yearsInF1 !== null && (
+              <div className="stat-item">
+                <span className="stat-label">Years in F1</span>
+                <span className="stat-value">{yearsInF1}</span>
+              </div>
+            )}
             <div className="stat-item">
               <span className="stat-label">Nationality</span>
               <span className="stat-value">{driver.nationality}</span>

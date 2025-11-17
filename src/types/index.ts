@@ -5,13 +5,14 @@ export type Driver = {
   teamColor: string;    // "#3671C6" etc.
   photoUrl?: string;    // local asset or CDN - main racing photo
   additionalPhotos?: {
-    partner?: string;      // Photo with partner
-    streetClothes?: string; // Photo in street clothes
-    attractive?: string;    // Very attractive shot
+    photo1?: string;  // Additional photo 1
+    photo2?: string;  // Additional photo 2
+    photo3?: string;  // Additional photo 3
   };
   nationality: string;  // "Netherlands"
-  age: number;          // Driver's age
-  yearsInF1: number;    // Years of F1 experience
+  dateOfBirth?: string; // Date of birth in YYYY-MM-DD format
+  debutYear?: number;   // F1 debut year
+  interests?: string[]; // Array of interests/hobbies
   partner?: {
     name: string;
     nationality?: string;
