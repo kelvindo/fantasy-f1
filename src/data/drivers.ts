@@ -6,6 +6,11 @@ const getPhotoUrl = (driverId: string): string => {
   return `/images/drivers/${driverId.toLowerCase()}.png`;
 };
 
+// Helper function to get additional photo URLs
+const getAdditionalPhotoUrl = (driverId: string, type: 'partner' | 'street' | 'attractive'): string => {
+  return `/images/drivers/${driverId.toLowerCase()}_${type}.jpg`;
+};
+
 export const DRIVERS: Driver[] = [
   {
     id: "NOR",
@@ -14,6 +19,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#FF8000",
     nationality: "United Kingdom",
     photoUrl: getPhotoUrl("NOR"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("NOR", "partner"),
+      streetClothes: getAdditionalPhotoUrl("NOR", "street"),
+      attractive: getAdditionalPhotoUrl("NOR", "attractive"),
+    },
     age: 25,
     yearsInF1: 6,
     accolades: ["1 Win", "15 Podiums", "6 Pole Positions"],
@@ -30,6 +40,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#FF8000",
     nationality: "Australia",
     photoUrl: getPhotoUrl("PIA"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("PIA", "partner"),
+      streetClothes: getAdditionalPhotoUrl("PIA", "street"),
+      attractive: getAdditionalPhotoUrl("PIA", "attractive"),
+    },
     age: 23,
     yearsInF1: 2,
     accolades: ["Formula 2 Champion (2021)", "Formula 3 Champion (2020)", "2 Sprint Wins"],
@@ -46,6 +61,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#3671C6",
     nationality: "Netherlands",
     photoUrl: getPhotoUrl("VER"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("VER", "partner"),
+      streetClothes: getAdditionalPhotoUrl("VER", "street"),
+      attractive: getAdditionalPhotoUrl("VER", "attractive"),
+    },
     age: 27,
     yearsInF1: 10,
     accolades: ["4x World Champion", "60+ Wins", "40+ Pole Positions"],
@@ -62,6 +82,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#3671C6",
     nationality: "Japan",
     photoUrl: getPhotoUrl("TSU"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("TSU", "partner"),
+      streetClothes: getAdditionalPhotoUrl("TSU", "street"),
+      attractive: getAdditionalPhotoUrl("TSU", "attractive"),
+    },
     age: 24,
     yearsInF1: 4,
     accolades: ["Formula 2 Podium Finisher", "First Japanese driver in Red Bull since 2008"],
@@ -78,6 +103,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#27F4D2",
     nationality: "United Kingdom",
     photoUrl: getPhotoUrl("RUS"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("RUS", "partner"),
+      streetClothes: getAdditionalPhotoUrl("RUS", "street"),
+      attractive: getAdditionalPhotoUrl("RUS", "attractive"),
+    },
     age: 26,
     yearsInF1: 6,
     accolades: ["1 Win", "11 Podiums", "1 Pole Position"],
@@ -94,6 +124,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#27F4D2",
     nationality: "Italy",
     photoUrl: getPhotoUrl("ANT"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("ANT", "partner"),
+      streetClothes: getAdditionalPhotoUrl("ANT", "street"),
+      attractive: getAdditionalPhotoUrl("ANT", "attractive"),
+    },
     age: 18,
     yearsInF1: 1,
     accolades: ["Formula 2 Rookie", "Formula Regional European Champion (2023)"],
@@ -110,6 +145,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#E8002D",
     nationality: "Monaco",
     photoUrl: getPhotoUrl("LEC"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("LEC", "partner"),
+      streetClothes: getAdditionalPhotoUrl("LEC", "street"),
+      attractive: getAdditionalPhotoUrl("LEC", "attractive"),
+    },
     age: 27,
     yearsInF1: 7,
     accolades: ["5 Wins", "32 Podiums", "23 Pole Positions"],
@@ -126,6 +166,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#E8002D",
     nationality: "United Kingdom",
     photoUrl: getPhotoUrl("HAM"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("HAM", "partner"),
+      streetClothes: getAdditionalPhotoUrl("HAM", "street"),
+      attractive: getAdditionalPhotoUrl("HAM", "attractive"),
+    },
     age: 40,
     yearsInF1: 18,
     accolades: ["7x World Champion", "103 Wins", "104 Pole Positions"],
@@ -142,6 +187,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#64C4FF",
     nationality: "Thailand",
     photoUrl: getPhotoUrl("ALB"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("ALB", "partner"),
+      streetClothes: getAdditionalPhotoUrl("ALB", "street"),
+      attractive: getAdditionalPhotoUrl("ALB", "attractive"),
+    },
     age: 28,
     yearsInF1: 5,
     accolades: ["2 Podiums", "Formula 2 Runner-up"],
@@ -158,6 +208,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#64C4FF",
     nationality: "Spain",
     photoUrl: getPhotoUrl("SAI"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("SAI", "partner"),
+      streetClothes: getAdditionalPhotoUrl("SAI", "street"),
+      attractive: getAdditionalPhotoUrl("SAI", "attractive"),
+    },
     age: 30,
     yearsInF1: 10,
     accolades: ["3 Wins", "20 Podiums", "5 Pole Positions"],
@@ -174,6 +229,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#6692FF",
     nationality: "New Zealand",
     photoUrl: getPhotoUrl("LAW"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("LAW", "partner"),
+      streetClothes: getAdditionalPhotoUrl("LAW", "street"),
+      attractive: getAdditionalPhotoUrl("LAW", "attractive"),
+    },
     age: 22,
     yearsInF1: 1,
     accolades: ["Formula 2 Race Winner", "Super Formula Contender"],
@@ -190,6 +250,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#6692FF",
     nationality: "France",
     photoUrl: getPhotoUrl("HAD"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("HAD", "partner"),
+      streetClothes: getAdditionalPhotoUrl("HAD", "street"),
+      attractive: getAdditionalPhotoUrl("HAD", "attractive"),
+    },
     age: 20,
     yearsInF1: 1,
     accolades: ["Formula 2 Race Winner", "Red Bull Junior Driver"],
@@ -206,6 +271,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#229971",
     nationality: "Canada",
     photoUrl: getPhotoUrl("STR"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("STR", "partner"),
+      streetClothes: getAdditionalPhotoUrl("STR", "street"),
+      attractive: getAdditionalPhotoUrl("STR", "attractive"),
+    },
     age: 26,
     yearsInF1: 8,
     accolades: ["1 Pole Position", "3 Podiums", "Youngest F1 Pole Sitter"],
@@ -222,6 +292,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#229971",
     nationality: "Spain",
     photoUrl: getPhotoUrl("ALO"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("ALO", "partner"),
+      streetClothes: getAdditionalPhotoUrl("ALO", "street"),
+      attractive: getAdditionalPhotoUrl("ALO", "attractive"),
+    },
     age: 43,
     yearsInF1: 22,
     accolades: ["2x World Champion", "32 Wins", "22 Pole Positions"],
@@ -238,6 +313,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#B6BABD",
     nationality: "France",
     photoUrl: getPhotoUrl("OCO"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("OCO", "partner"),
+      streetClothes: getAdditionalPhotoUrl("OCO", "street"),
+      attractive: getAdditionalPhotoUrl("OCO", "attractive"),
+    },
     age: 28,
     yearsInF1: 7,
     accolades: ["1 Win", "3 Podiums", "GP3 Series Champion"],
@@ -254,6 +334,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#B6BABD",
     nationality: "United Kingdom",
     photoUrl: getPhotoUrl("BEA"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("BEA", "partner"),
+      streetClothes: getAdditionalPhotoUrl("BEA", "street"),
+      attractive: getAdditionalPhotoUrl("BEA", "attractive"),
+    },
     age: 19,
     yearsInF1: 1,
     accolades: ["Formula 2 Race Winner", "F1 Debut Podium Contender"],
@@ -270,6 +355,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#52E252",
     nationality: "Germany",
     photoUrl: getPhotoUrl("HUL"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("HUL", "partner"),
+      streetClothes: getAdditionalPhotoUrl("HUL", "street"),
+      attractive: getAdditionalPhotoUrl("HUL", "attractive"),
+    },
     age: 37,
     yearsInF1: 13,
     accolades: ["1 Pole Position", "Le Mans 24 Hours Winner"],
@@ -286,6 +376,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#52E252",
     nationality: "Brazil",
     photoUrl: getPhotoUrl("BOR"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("BOR", "partner"),
+      streetClothes: getAdditionalPhotoUrl("BOR", "street"),
+      attractive: getAdditionalPhotoUrl("BOR", "attractive"),
+    },
     age: 20,
     yearsInF1: 1,
     accolades: ["Formula 3 Champion (2023)", "F1 Rookie"],
@@ -302,6 +397,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#FF87BC",
     nationality: "France",
     photoUrl: getPhotoUrl("GAS"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("GAS", "partner"),
+      streetClothes: getAdditionalPhotoUrl("GAS", "street"),
+      attractive: getAdditionalPhotoUrl("GAS", "attractive"),
+    },
     age: 28,
     yearsInF1: 7,
     accolades: ["1 Win", "4 Podiums", "GP2 Series Champion"],
@@ -318,6 +418,11 @@ export const DRIVERS: Driver[] = [
     teamColor: "#FF87BC",
     nationality: "Argentina",
     photoUrl: getPhotoUrl("COL"),
+    additionalPhotos: {
+      partner: getAdditionalPhotoUrl("COL", "partner"),
+      streetClothes: getAdditionalPhotoUrl("COL", "street"),
+      attractive: getAdditionalPhotoUrl("COL", "attractive"),
+    },
     age: 21,
     yearsInF1: 1,
     accolades: ["Formula 3 Race Winner", "F1 Rookie"],

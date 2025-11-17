@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { DraftState, Driver } from '../types';
 import { usePickAnimation } from '../hooks/usePickAnimation';
 import { DriverPhoto } from './DriverPhoto';
+import { DriverPhotoGallery } from './DriverPhotoGallery';
 import './DraftScreen.css';
 
 interface DraftScreenProps {
@@ -276,6 +277,8 @@ export const DraftScreen = ({
                   <span className="stat-value">{modalDriver.nationality}</span>
                 </div>
               </div>
+
+              <DriverPhotoGallery driver={modalDriver} />
 
               <div className="driver-accolades">
                 <h4 className="details-section-title">Key Achievements</h4>

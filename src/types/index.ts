@@ -3,7 +3,12 @@ export type Driver = {
   name: string;         // "Max Verstappen"
   team: string;         // "Red Bull Racing"
   teamColor: string;    // "#3671C6" etc.
-  photoUrl?: string;    // local asset or CDN
+  photoUrl?: string;    // local asset or CDN - main racing photo
+  additionalPhotos?: {
+    partner?: string;      // Photo with partner
+    streetClothes?: string; // Photo in street clothes
+    attractive?: string;    // Very attractive shot
+  };
   nationality: string;  // "Netherlands"
   age: number;          // Driver's age
   yearsInF1: number;    // Years of F1 experience
