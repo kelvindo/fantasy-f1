@@ -70,7 +70,8 @@ export const RulesModal = ({ onClose }: RulesModalProps) => {
               </div>
               <p className="award-description">
                 Awarded to the driver who is the <strong>first to retire</strong> from the race (lowest placed DNF 
-                in the final classification).
+                in the final classification). The driver must have <strong>started the race</strong> - pre-race DNFs 
+                do not count.
               </p>
               <p className="award-source">
                 Source: <a href="https://www.formula1.com/en/results/2025/races" target="_blank" rel="noopener noreferrer">Formula1.com Race Results</a> → Final Classification (lowest placed DNF)

@@ -342,13 +342,7 @@ export const DRIVERS: Driver[] = [
     dateOfBirth: "2004-09-28",
     debutYear: 2025,
     interests: ["aggressive racecraft", "French motorsport", "youth karting"],
-    partner: {
-      name: "Lauren Fitzsimmons",
-      nationality: "British",
-      occupation: "Influencer / student",
-      relationshipLength: "Rumoured 2024–2025",
-      status: "speculated"
-    },
+    partner: undefined,
     accolades: ["F2 race winner"],
     funFacts: [
       "Of French-Algerian heritage.",

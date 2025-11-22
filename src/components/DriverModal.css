@@ -181,11 +181,13 @@
   color: var(--text-primary);
 }
 
+.modal-body .driver-interests,
 .modal-body .driver-accolades,
 .modal-body .driver-fun-facts {
   margin-bottom: var(--spacing-lg);
 }
 
+.modal-body .driver-interests:last-child,
 .modal-body .driver-accolades:last-child,
 .modal-body .driver-fun-facts:last-child {
   margin-bottom: 0;
@@ -200,12 +202,14 @@
   letter-spacing: 0.5px;
 }
 
+.modal-body .interests-list,
 .modal-body .accolades-list {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-md);
 }
 
+.modal-body .interest-badge,
 .modal-body .accolade-badge {
   padding: var(--spacing-sm) var(--spacing-md);
   background: rgba(102, 126, 234, 0.1);
@@ -217,6 +221,7 @@
   transition: all var(--transition-fast);
 }
 
+.modal-body .interest-badge:hover,
 .modal-body .accolade-badge:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-sm);

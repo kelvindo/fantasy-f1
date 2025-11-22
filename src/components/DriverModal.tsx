@@ -110,6 +110,19 @@ export const DriverModal = ({ driver, onClose }: DriverModalProps) => {
             </div>
           )}
 
+          {driver.interests && driver.interests.length > 0 && (
+            <div className="driver-interests">
+              <h4 className="details-section-title">Interests</h4>
+              <div className="interests-list">
+                {driver.interests.map((interest, index) => (
+                  <span key={index} className="interest-badge" style={{ borderColor: driver.teamColor }}>
+                    {interest}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="driver-accolades">
             <h4 className="details-section-title">Key Achievements</h4>
             <div className="accolades-list">
