@@ -3,6 +3,40 @@ import { DraftState, Player, Assignment } from '../types';
 import { DRIVERS } from '../data/drivers';
 import { createSeededRandom } from '../utils/seededRandom';
 
+const calculateDraftResult = (seed: string, players: Player[]) => {
+  const driversPerPlayer = Math.floor(20 / players.length);
+  if (driversPerPlayer === 0) return null;
+
+  const availableDrivers = [...DRIVERS.map(d => d.id)];
+  const precomputedPicks: string[] = [];
+  const totalPicks = driversPerPlayer * players.length;
+
+  for (let pickIndex = 0; pickIndex < totalPicks; pickIndex++) {
+    const pickSeed = `${seed}-pick-${pickIndex}`;
+    const pickRandom = createSeededRandom(pickSeed);
+    
+    const selectedDriver = pickRandom.pick(availableDrivers);
+    precomputedPicks.push(selectedDriver);
+    availableDrivers.splice(availableDrivers.indexOf(selectedDriver), 1);
+  }
+
+  const assignments: Assignment[] = [];
+  for (let pickIndex = 0; pickIndex < totalPicks; pickIndex++) {
+    const playerIndex = pickIndex % players.length;
+    const player = players[playerIndex];
+    const driverId = precomputedPicks[pickIndex];
+    assignments.push({ playerId: player.id, driverId });
+  }
+
+  return {
+    driversPerPlayer,
+    assignments,
+    unassignedDriverIds: availableDrivers,
+    precomputedPicks,
+    totalPicks
+  };
+};
+
 const initialState: DraftState = {
   phase: 'setup',
   players: [],
@@ -22,8 +56,41 @@ const initialState: DraftState = {
   precomputedPicks: [],
 };
 
+const getInitialStateFromUrl = (): DraftState | null => {
+  if (typeof window === 'undefined') return null;
+  const params = new URLSearchParams(window.location.search);
+  const seed = params.get('seed');
+  const playersParam = params.get('players');
+
+  if (!seed || !playersParam) return null;
+
+  const playerNames = playersParam.split(',').map(p => decodeURIComponent(p.trim())).filter(Boolean);
+  if (playerNames.length === 0) return null;
+
+  const players: Player[] = playerNames.map((name, index) => ({
+    id: `player-${index}-shared-${Date.now()}`,
+    name
+  }));
+
+  const result = calculateDraftResult(seed, players);
+  if (!result) return null;
+
+  return {
+    ...initialState,
+    phase: 'summary',
+    players,
+    seed,
+    instantMode: true,
+    driversPerPlayer: result.driversPerPlayer,
+    assignments: result.assignments,
+    unassignedDriverIds: result.unassignedDriverIds,
+    precomputedPicks: result.precomputedPicks,
+    currentPickIndex: result.totalPicks,
+  };
+};
+
 export const useDraft = () => {
-  const [state, setState] = useState<DraftState>(initialState);
+  const [state, setState] = useState<DraftState>(() => getInitialStateFromUrl() || initialState);
 
   const setPlayers = useCallback((players: Player[]) => {
     setState(prev => ({ ...prev, players }));
@@ -44,54 +111,23 @@ export const useDraft = () => {
       
       if (playersToUse.length === 0) return prev;
 
-      const driversPerPlayer = Math.floor(20 / playersToUse.length);
-      
-      // Validation: if driversPerPlayer is 0, don't start
-      if (driversPerPlayer === 0) return prev;
-
       // Use provided seed or existing seed, or generate one from timestamp
       const finalSeed = seed !== undefined ? seed : (prev.seed || Date.now().toString());
+      
+      const result = calculateDraftResult(finalSeed, playersToUse);
+      // Validation handled in helper
+      if (!result) return prev;
 
-      // Pre-compute all picks deterministically upfront
-      // This ensures instant mode and animation mode produce identical results
-      const availableDrivers = [...DRIVERS.map(d => d.id)];
-      const precomputedPicks: string[] = [];
-      const totalPicks = driversPerPlayer * playersToUse.length;
-
-      // Pre-compute all driver assignments in round-robin order
-      for (let pickIndex = 0; pickIndex < totalPicks; pickIndex++) {
-        const pickSeed = `${finalSeed}-pick-${pickIndex}`;
-        const pickRandom = createSeededRandom(pickSeed);
-        
-        // Pick one driver from available pool
-        const selectedDriver = pickRandom.pick(availableDrivers);
-        precomputedPicks.push(selectedDriver);
-        
-        // Remove assigned driver from available pool
-        availableDrivers.splice(availableDrivers.indexOf(selectedDriver), 1);
-      }
+      const { driversPerPlayer, assignments, unassignedDriverIds, precomputedPicks, totalPicks } = result;
 
       // If instant mode, assign all drivers immediately
       if (prev.instantMode) {
-        const assignments: Assignment[] = [];
-        
-        for (let pickIndex = 0; pickIndex < totalPicks; pickIndex++) {
-          const playerIndex = pickIndex % playersToUse.length;
-          const player = playersToUse[playerIndex];
-          const driverId = precomputedPicks[pickIndex];
-          
-          assignments.push({
-            playerId: player.id,
-            driverId,
-          });
-        }
-
         return {
           ...prev,
           players: playersToUse,
           phase: 'summary',
           driversPerPlayer,
-          unassignedDriverIds: availableDrivers,
+          unassignedDriverIds,
           assignments,
           currentPlayerIndex: 0,
           currentPickIndex: totalPicks,
@@ -226,6 +262,9 @@ export const useDraft = () => {
   }, []);
 
   const restartSamePlayers = useCallback(() => {
+    // Clean up URL params when restarting
+    window.history.replaceState({}, '', window.location.pathname);
+    
     setState(prev => ({
       ...initialState,
       players: prev.players,
@@ -237,6 +276,9 @@ export const useDraft = () => {
   }, []);
 
   const newSession = useCallback(() => {
+    // Clean up URL params when starting new
+    window.history.replaceState({}, '', window.location.pathname);
+    
     setState(initialState);
   }, []);
 
@@ -256,4 +298,3 @@ export const useDraft = () => {
     newSession,
   };
 };
-

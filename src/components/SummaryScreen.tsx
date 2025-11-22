@@ -19,6 +19,7 @@ export const SummaryScreen = ({
   const [showDriverModal, setShowDriverModal] = useState(false);
   const [modalDriver, setModalDriver] = useState<Driver | null>(null);
   const [showRulesModal, setShowRulesModal] = useState(false);
+  const [showCopyFeedback, setShowCopyFeedback] = useState(false);
 
   const handleInfoClick = (driver: Driver) => {
     setModalDriver(driver);
@@ -28,6 +29,16 @@ export const SummaryScreen = ({
   const closeModal = () => {
     setShowDriverModal(false);
     setModalDriver(null);
+  };
+
+  const handleShare = () => {
+    const playerNames = state.players.map(p => encodeURIComponent(p.name)).join(',');
+    // Construct URL manually to avoid issues with hash router if used, though we use history API
+    const url = `${window.location.origin}${window.location.pathname}?seed=${encodeURIComponent(state.seed)}&players=${playerNames}`;
+    navigator.clipboard.writeText(url).then(() => {
+      setShowCopyFeedback(true);
+      setTimeout(() => setShowCopyFeedback(false), 2000);
+    });
   };
   // Get assignments for each player
   const getPlayerAssignments = (playerId: string): Driver[] => {
@@ -123,6 +134,9 @@ export const SummaryScreen = ({
 
       {/* Action Buttons */}
       <div className="summary-actions">
+        <button onClick={handleShare} className="action-btn secondary" title="Copy link to clipboard">
+          {showCopyFeedback ? '✅ Link Copied!' : '🔗 Share Results'}
+        </button>
         <button onClick={onRestartSamePlayers} className="action-btn secondary">
           Run Again (Same Players)
         </button>
