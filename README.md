@@ -7,7 +7,10 @@ A small, local "F1 Driver Lottery" web app used on race day to randomly assign F
 - 🎰 Random driver assignment with dramatic draft-style animation
 - 👥 Support for 1-20 players
 - 🏎️ All 20 F1 drivers from the 2025 grid
-- ⚡ Fast mode toggle for quick assignments
+- ⚡ Fast mode & Instant mode for quick assignments
+- 🎲 Seeded randomness for reproducible drafts (share the seed!)
+- 📸 Driver photo gallery with multiple angles
+- 📋 Built-in rules and awards reference
 - 🎨 Minimalist UI with F1 team colors as accents
 - 📱 Responsive design (works on laptop, tablet, or TV)
 
@@ -25,7 +28,7 @@ A small, local "F1 Driver Lottery" web app used on race day to randomly assign F
 cd fantasy-f1
 ```
 
-2. Install dependencies (if not already done):
+2. Install dependencies:
 ```bash
 npm install
 ```
@@ -51,21 +54,31 @@ npm run build
 
 The built files will be in the `dist` directory, ready to be deployed or served locally.
 
+### Deployment to GitHub Pages
+
+This project is configured for automatic deployment to GitHub Pages.
+
+1. Update `vite.config.ts` base path to match your repository name (if it's not `fantasy-f1`).
+2. Push your code to GitHub.
+3. In your GitHub repository, go to **Settings > Pages**.
+4. Under **Source**, select **GitHub Actions**.
+5. The deployment will happen automatically on every push to `main`.
+
 ## How to Use
 
 ### Setup Phase
 1. Enter player names (or leave blank for auto-generated names like "Player 1")
-2. Add or remove players as needed
-3. The app shows how many drivers each player will get and how many remain unassigned
+2. **Optional**: Enter a custom seed (e.g., "Bahrain2025") to get the same results every time
+3. **Optional**: Toggle "Instant Mode" to skip all animations and see results immediately
 4. Click "Start Draft" to begin
 
 ### Draft Phase
 1. Players are shown one at a time
 2. Driver cards rapidly cycle through the available drivers
 3. The animation slows down and reveals the assigned driver
-4. The driver is added to that player's team
-5. Toggle "Fast Mode" for quicker animations
-6. Continue until all drivers are assigned
+4. **Manual Mode**: By default, the draft pauses after each pick so you can discuss. Click "Continue" to proceed.
+5. **Fast Mode**: Toggle the rabbit icon 🐰 to speed up animations.
+6. Click on any driver card to view more photos.
 
 ### Summary Phase
 1. View all player teams with their assigned drivers
