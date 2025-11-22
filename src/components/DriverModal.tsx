@@ -79,8 +79,29 @@ export const DriverModal = ({ driver, onClose }: DriverModalProps) => {
                 {driver.partner.status === 'confirmed' && (
                   <span className="partner-status-badge confirmed">Confirmed</span>
                 )}
+                {driver.partner.status === 'believed_single' && (
+                  <span className="partner-status-badge speculated">Believed Single</span>
+                )}
+                {driver.partner.status === 'ended' && (
+                  <span className="partner-status-badge speculated">Ended</span>
+                )}
+                {driver.partner.status === 'unconfirmed' && (
+                  <span className="partner-status-badge speculated">Unconfirmed</span>
+                )}
               </div>
-              <div className="partner-name">{driver.partner.name}</div>
+              {driver.partner.name && (
+                <div className="partner-name">{driver.partner.name}</div>
+              )}
+              {driver.partner.rumoredPartners && driver.partner.rumoredPartners.length > 0 && (
+                <div className="partner-rumored">
+                  <span className="partner-detail-label">Rumored Partners:</span>
+                  <div className="rumored-partners-list">
+                    {driver.partner.rumoredPartners.map((name, index) => (
+                      <span key={index} className="rumored-partner-name">{name}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="partner-details">
                 {driver.partner.nationality && (
                   <div className="partner-detail-item">
@@ -106,6 +127,20 @@ export const DriverModal = ({ driver, onClose }: DriverModalProps) => {
                     <span className="partner-detail-value">{driver.partner.relationshipLength}</span>
                   </div>
                 )}
+              </div>
+              {driver.partner.notes && (
+                <div className="partner-notes">
+                  <span className="partner-notes-text">{driver.partner.notes}</span>
+                </div>
+              )}
+            </div>
+          )}
+
+          {driver.redditPerception && (
+            <div className="driver-reddit-perception">
+              <h4 className="details-section-title">Reddit Perception</h4>
+              <div className="reddit-perception-text">
+                {driver.redditPerception}
               </div>
             </div>
           )}

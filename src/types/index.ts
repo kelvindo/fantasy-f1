@@ -14,15 +14,18 @@ export type Driver = {
   debutYear?: number;   // F1 debut year
   interests?: string[]; // Array of interests/hobbies
   partner?: {
-    name: string;
+    name?: string | null;
     nationality?: string;
     occupation?: string;
     age?: number;
     relationshipLength?: string;
-    status?: 'confirmed' | 'speculated' | 'unknown';
+    status?: 'confirmed' | 'speculated' | 'unknown' | 'believed_single' | 'ended' | 'unconfirmed';
+    notes?: string;
+    rumoredPartners?: string[];
   };
   accolades: string[];  // Key achievements (e.g., ["3x World Champion", "60+ Wins"])
   funFacts: string[];   // 3 fun facts about the driver
+  redditPerception?: string; // Reddit stereotype/perception of the driver
 };
 
 export type Player = {

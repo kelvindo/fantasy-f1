@@ -160,6 +160,41 @@
   font-weight: 400;
 }
 
+.modal-body .partner-rumored {
+  margin-top: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.modal-body .rumored-partners-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-xs);
+}
+
+.modal-body .rumored-partner-name {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.modal-body .partner-notes {
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--border-color);
+}
+
+.modal-body .partner-notes-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  font-style: italic;
+}
+
 .modal-body .stat-item {
   display: flex;
   flex-direction: column;
@@ -183,14 +218,30 @@
 
 .modal-body .driver-interests,
 .modal-body .driver-accolades,
-.modal-body .driver-fun-facts {
+.modal-body .driver-fun-facts,
+.modal-body .driver-reddit-perception {
   margin-bottom: var(--spacing-lg);
 }
 
 .modal-body .driver-interests:last-child,
 .modal-body .driver-accolades:last-child,
-.modal-body .driver-fun-facts:last-child {
+.modal-body .driver-fun-facts:last-child,
+.modal-body .driver-reddit-perception:last-child {
   margin-bottom: 0;
+}
+
+.modal-body .driver-reddit-perception {
+  padding: var(--spacing-md);
+  background: rgba(255, 69, 0, 0.05);
+  border-left: 4px solid #ff4500;
+  border-radius: var(--radius-md);
+}
+
+.modal-body .reddit-perception-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  font-style: italic;
 }
 
 .modal-body .details-section-title {
