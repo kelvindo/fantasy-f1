@@ -1,6 +1,7 @@
 import { useEffect, useRef, useMemo } from 'react';
 import { PickPhase, AnimationSpeedMode } from '../types';
 import { createSeededRandom } from '../utils/seededRandom'; // Used only for visual animation randomness
+import { lotterySounds } from '../utils/lotterySounds';
 
 // ⚙️ ANIMATION TIMING CONFIG - Tune these values to adjust the draft experience!
 const ANIMATION_CONFIG = {
@@ -74,16 +75,19 @@ export const usePickAnimation = ({
       clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
     }
+    lotterySounds.stopSpinningSound(); // Stop any playing sounds
   };
 
   useEffect(() => {
     cleanup();
+    lotterySounds.init(); // Initialize audio context
 
     // Get the current config based on speed mode
     const config = ANIMATION_CONFIG[animationSpeedMode];
 
     // INTRO PHASE: Show "Now picking: PLAYER"
     if (pickPhase === 'intro') {
+      lotterySounds.playIntroSound().catch(() => {}); // Play intro sound (fire and forget)
       timeoutRef.current = setTimeout(() => {
         onSetPickPhase('spinning');
       }, config.introDelay);
@@ -92,6 +96,7 @@ export const usePickAnimation = ({
     // SPINNING PHASE: Rapid cycling through drivers
     else if (pickPhase === 'spinning') {
       spinCountRef.current = 0;
+      lotterySounds.startSpinningSound(); // Start continuous spinning sound
 
       intervalRef.current = setInterval(() => {
         const randomDriver = getRandomDriver();
@@ -103,6 +108,7 @@ export const usePickAnimation = ({
 
         if (spinCountRef.current >= config.spinCount) {
           cleanup();
+          lotterySounds.stopSpinningSound(); // Stop spinning sound
           // Use the pre-computed pick for the final reveal
           onSetCurrentSlotDriverId(precomputedPick);
           onSetPickPhase('slowing');
@@ -122,6 +128,12 @@ export const usePickAnimation = ({
             onSetCurrentSlotDriverId(randomDriver);
           }
 
+          // Play slowdown tick with increasing drama
+          lotterySounds.playSlowdownTick(
+            slowStepRef.current,
+            config.slowdownDelays.length
+          ).catch(() => {}); // Fire and forget
+
           timeoutRef.current = setTimeout(() => {
             slowStepRef.current += 1;
             runSlowStep();
@@ -139,13 +151,17 @@ export const usePickAnimation = ({
 
     // REVEAL PHASE: Show final driver, then commit
     else if (pickPhase === 'reveal') {
+      lotterySounds.playRevealJingle().catch(() => {}); // Play fun selection jingle! (fire and forget)
       timeoutRef.current = setTimeout(() => {
         // Commit the pre-computed pick
         onCommitPick();
       }, config.revealPause);
     }
 
-    return cleanup;
+    return () => {
+      cleanup();
+      lotterySounds.stopSpinningSound(); // Cleanup sounds on unmount
+    };
   }, [
     pickPhase,
     unassignedDriverIds,
