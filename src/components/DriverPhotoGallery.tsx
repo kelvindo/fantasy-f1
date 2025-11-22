@@ -10,11 +10,11 @@ export const DriverPhotoGallery = ({ driver }: DriverPhotoGalleryProps) => {
   const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
   const [imageErrors, setImageErrors] = useState<Set<string>>(new Set());
 
-  const photos = driver.additionalPhotos ? [
+  const photos = (driver.additionalPhotos ? [
     { url: driver.additionalPhotos.photo1, label: 'Photo 1', type: 'photo1' },
     { url: driver.additionalPhotos.photo2, label: 'Photo 2', type: 'photo2' },
     { url: driver.additionalPhotos.photo3, label: 'Photo 3', type: 'photo3' },
-  ].filter(p => p.url) : [];
+  ] : []).filter((p): p is { url: string; label: string; type: string } => !!p.url);
 
   if (photos.length === 0) return null;
 

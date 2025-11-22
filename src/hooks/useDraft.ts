@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { DraftState, Player, Assignment, AnimationSpeedMode } from '../types';
+import { DraftState, Player, Assignment } from '../types';
 import { DRIVERS } from '../data/drivers';
 import { createSeededRandom } from '../utils/seededRandom';
 

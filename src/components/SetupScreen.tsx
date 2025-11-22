@@ -7,13 +7,12 @@ interface SetupScreenProps {
   players: Player[];
   seed: string;
   instantMode: boolean;
-  onSetPlayers: (players: Player[]) => void;
   onSetSeed: (seed: string) => void;
   onSetInstantMode: (instantMode: boolean) => void;
   onStartDraft: (seed?: string, players?: Player[]) => void;
 }
 
-export const SetupScreen = ({ players, seed, instantMode, onSetPlayers, onSetSeed, onSetInstantMode, onStartDraft }: SetupScreenProps) => {
+export const SetupScreen = ({ players, seed, instantMode, onSetSeed, onSetInstantMode, onStartDraft }: SetupScreenProps) => {
   const [playerNames, setPlayerNames] = useState<string[]>(players.length > 0 ? players.map(p => p.name) : ['']);
   const [seedInput, setSeedInput] = useState<string>(seed);
   const [error, setError] = useState<string>('');
