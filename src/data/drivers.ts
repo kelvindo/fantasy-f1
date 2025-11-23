@@ -3,12 +3,13 @@ import { Driver } from '../types';
 // Helper function to get local photo URL
 const getPhotoUrl = (driverId: string): string => {
   // Local path in public folder, accessible at /images/drivers/
-  return `/images/drivers/${driverId.toLowerCase()}.png`;
+  // Using import.meta.env.BASE_URL to handle GitHub Pages subpath
+  return `${import.meta.env.BASE_URL}images/drivers/${driverId.toLowerCase()}.png`;
 };
 
 // Helper function to get additional photo URLs
 const getAdditionalPhotoUrl = (driverId: string, photoNumber: 1 | 2 | 3): string => {
-  return `/images/drivers/${driverId.toLowerCase()}${photoNumber}.jpg`;
+  return `${import.meta.env.BASE_URL}images/drivers/${driverId.toLowerCase()}${photoNumber}.jpg`;
 };
 
 export const DRIVERS: Driver[] = [
